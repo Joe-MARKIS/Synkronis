@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --synkron-obsidian: #090A0F;
+    --synkron-charcoal: #191923;
+    --synkron-mauve: #A879FF;
+    --synkron-blue: #5C9DFF;
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    background-color: #090A0F;
+    color: #F4F5F8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle Apple-inspired Liquid Glass surfaces (strictly scoped to navigation, modals, floating controls, active focus planes) */
+.liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(25, 25, 35, 0.72) 0%,
+    rgba(14, 15, 22, 0.64) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 12px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+.liquid-glass-subtle {
+  background: rgba(25, 25, 35, 0.56);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.surface-card {
+  background-color: rgba(18, 19, 27, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.surface-card-elevated {
+  background-color: rgba(25, 25, 35, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+@keyframes partner-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.partner-carousel-viewport {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.partner-carousel-track {
+  display: flex;
+  width: max-content;
+  animation: partner-marquee 28s linear infinite;
+}
+
+.partner-carousel-viewport:hover .partner-carousel-track,
+.partner-carousel-viewport:focus-within .partner-carousel-track {
+  animation-play-state: paused;
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, rgba(130, 92, 214, 0.92) 0%, rgba(72, 128, 219, 0.92) 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: none;
+  transition: filter 150ms ease;
+}
+
+.btn-accent:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btn-subtle-color {
+  background: linear-gradient(135deg, rgba(168, 121, 255, 0.12) 0%, rgba(92, 157, 255, 0.12) 100%);
+  color: #F4F5F8;
+  border: none;
+  box-shadow: none;
+  transition: background 150ms ease;
+}
+
+.btn-subtle-color:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(168, 121, 255, 0.22) 0%, rgba(92, 157, 255, 0.22) 100%);
+}
+
+.accent-rule {
+  height: 2px;
+  width: 2.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(168, 121, 255, 0.75) 0%, rgba(92, 157, 255, 0.75) 100%);
+}
+
+

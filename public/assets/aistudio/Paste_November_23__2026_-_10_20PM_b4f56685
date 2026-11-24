@@ -1,0 +1,1510 @@
+Oui. Je pense qu’il faut reprendre Synkron IS beaucoup plus sérieusement, et pas simplement modifier quelques couleurs ou ajouter des animations.
+
+Le problème de la première version est qu’elle ressemble davantage à une landing page de démonstration qu’à un véritable site professionnel d’une agence de développement informatique. Il manque une architecture de contenu solide, un système de gestion, une présentation approfondie des réalisations, une véritable vitrine des produits numériques et une expérience utilisateur mieux organisée.
+
+Je te propose donc de concevoir Synkron IS Website 2.0 comme un véritable site institutionnel et commercial, avec un espace d’administration permettant de gérer le contenu sans devoir modifier le code à chaque changement.
+
+SYNKRON IS — WEBSITE 2.0
+
+PRODUCT DESIGN · WEBSITE ARCHITECTURE · CMS · ADMINISTRATION SYSTEM
+
+1. Vision générale du projet
+
+Le site doit devenir la plateforme numérique officielle de Synkron Informatics Services.
+
+Il ne doit pas uniquement présenter les services de l’entreprise. Il doit également fonctionner comme :
+
+* Une vitrine institutionnelle.
+* Un catalogue de services informatiques.
+* Un portfolio professionnel.
+* Une vitrine de produits numériques.
+* Un canal d’acquisition de clients.
+* Un espace de communication.
+* Un système de gestion de contenu administrable.
+
+Objectif principal
+
+Permettre à n’importe quel visiteur de comprendre rapidement :
+
+* Qui est Synkron IS ?
+* Quels problèmes l’entreprise peut résoudre ?
+* Quels services propose-t-elle ?
+* Quels projets a-t-elle réalisés ?
+* Quels produits numériques développe-t-elle ?
+* Comment peut-on travailler avec elle ?
+* Comment peut-on la contacter ?
+
+Le site doit être suffisamment simple pour qu’un visiteur comprenne son fonctionnement sans avoir besoin de chercher partout.
+
+2. Identité visuelle et expérience utilisateur
+
+Je souhaite conserver l’identité initiale de Synkron IS, mais la faire évoluer vers quelque chose de beaucoup plus élégant.
+
+Direction artistique
+
+Palette principale
+
+Dark interface
+
+Obsidian
+
+#090A0F
+
+Charcoal
+
+#191923
+
+Mauve
+
+#A879FF
+
+Blue
+
+#5C9DFF
+
+Principes de design
+
+A. Apple-inspired design
+
+S’inspirer des principes d’interface d’Apple :
+
+* Simplicité.
+* Élégance.
+* Espaces généreux.
+* Typographie soignée.
+* Hiérarchie visuelle claire.
+* Transitions naturelles.
+* Navigation intuitive.
+* Animations discrètes.
+
+B. Liquid Glass
+
+Utiliser le Liquid Glass sur certains composants :
+
+* Barre de navigation.
+* Menus déroulants.
+* Boutons flottants.
+* Fenêtres modales.
+* Cartes sélectionnées.
+* Éléments de navigation.
+* Certains panneaux d’administration.
+
+L’effet doit être subtil : transparence, flou, reflets et profondeur. Il ne faut pas transformer chaque élément en surface vitrée.
+
+C. Typographie
+
+* Titres : Space Grotesk.
+* Textes : Inter ou DM Sans.
+* Boutons : typographie sans-serif moderne.
+* Titres importants : grands, lisibles et espacés.
+
+D. Animations
+
+Les animations doivent être simples et naturelles :
+
+* Apparition progressive des sections.
+* Transitions douces entre les pages.
+* Effets légers au survol.
+* Ouverture fluide des menus.
+* Animation discrète des boutons.
+* Défilement naturel.
+* Petites transitions dans les galeries.
+
+Pas d’animations excessives, de mouvements permanents inutiles ou d’effets qui ralentissent le site.
+
+3. Système multilingue
+
+Fonctionnalité essentielle
+
+Le site doit être entièrement bilingue.
+
+Sélecteur de langue
+
+🇬🇧 English🇫🇷 Français
+
+Exemple de navigation
+
+We build what’s next.
+
+Home · Services · Portfolio · Digital Products · About · Contact
+
+Start a project
+
+Règles linguistiques
+
+* Anglais : langue par défaut.
+* Français : deuxième langue disponible.
+* Sélecteur de langue toujours accessible dans la navigation.
+* Traduction de toutes les pages.
+* Traduction des menus, boutons, formulaires, messages et notifications.
+* Traduction des contenus administrables.
+* Traduction des pages de services, projets et produits.
+* Conservation de la langue choisie pendant la navigation.
+* URLs distinctes pour chaque langue.
+
+Exemple :
+
+* synkronis.com/en/services
+* synkronis.com/fr/services
+
+Un contenu ne doit pas être automatiquement traduit et publié sans contrôle. L’administrateur doit pouvoir rédiger ou corriger chaque version linguistique indépendamment.
+
+4. Architecture générale et navigation
+
+Je recommande une navigation principale courte, avec des sous-menus bien organisés.
+
+S
+
+SYNKRON IS
+
+EN
+
+MAIN NAVIGATION
+
+Home
+
+Accueil et présentation générale
+
+Services
+
+Nos prestations informatiques
+
+Portfolio
+
+Nos réalisations
+
+Digital Products
+
+Nos produits numériques
+
+About Us
+
+Présentation de l’entreprise
+
+Contact
+
+Nous contacter
+
+Start a Project ↗Illustration de la hiérarchie de navigation. Le menu réel sera adapté à chaque écran.
+
+Pages principales
+
+Page	URL indicative	Fonction
+Home	/	Présentation globale
+Services	/services	Catalogue des prestations
+Service Details	/services/nom	Présentation détaillée d’un service
+Portfolio	/portfolio	Galerie des réalisations
+Project Details	/portfolio/nom	Étude détaillée d’un projet
+Digital Products	/digital-products	Catalogue des produits
+Product Details	/digital-products/nom	Présentation détaillée d’un produit
+About Us	/about	Identité institutionnelle
+Insights	/insights	Articles et actualités
+Article Details	/insights/nom	Article complet
+Contact	/contact	Contact général
+Start a Project	/start-project	Demande de prestation
+
+Il faut aussi prévoir les pages FAQ, Privacy Policy, Terms & Conditions, Cookie Policy, 404 et Thank You.
+
+Trois catégories de contenus à ne pas confondre
+
+* Services : ce que Synkron IS propose aux clients.
+* Portfolio : ce que Synkron IS a réalisé pour démontrer son savoir-faire.
+* Digital Products : les produits numériques développés et proposés par Synkron IS.
+
+Chacune possède son propre catalogue, sa propre page de présentation et ses propres fiches détaillées.
+
+5. Page principale — Home
+
+Page la plus importante
+
+La page d’accueil doit être organisée en sections cohérentes. Chaque section doit avoir une raison d’exister.
+
+Section 1 — Navigation
+
+* Logo.
+* Menu principal.
+* Sélecteur EN/FR.
+* Bouton Start a Project.
+* Menu mobile.
+
+Section 2 — Hero
+
+Titre recommandé :
+
+“We Build Digital Solutions That Move You Forward.”
+
+Description :
+
+“From software development to intelligent digital products, we transform ideas into useful technology.”
+
+Éléments :
+
+* Titre principal.
+* Description.
+* Bouton Explore Our Services.
+* Bouton Start a Project.
+* Visuel principal élégant.
+* Petit indicateur de défilement.
+
+Le Hero doit être très épuré. Pas de surcharge de cartes, de chiffres ou de textes.
+
+Section 3 — Introduction
+
+Titre : “Technology. Designed with Purpose.”
+
+Présenter Synkron IS en quelques phrases, avec un lien vers About Us.
+
+Section 4 — Services Overview
+
+Titre : “What We Do.”
+
+Présenter les six services principaux sous forme de cartes modernes.
+
+Chaque carte renvoie vers une véritable page de description.
+
+Section 5 — Featured Projects
+
+Titre : “Selected Work.”
+
+Présenter les projets les plus importants.
+
+Ne pas afficher des projets fictifs comme des réalisations réelles.
+
+Section 6 — Digital Products
+
+Titre : “Products Built to Make a Difference.”
+
+Présenter les produits numériques de Synkron IS.
+
+Chaque produit possède une fiche individuelle.
+
+Section 7 — Why Synkron IS
+
+Titre : “Why Work With Us?”
+
+Mettre en évidence :
+
+* Notre approche.
+* Notre méthode de travail.
+* Notre capacité d’innovation.
+* Notre engagement envers la qualité.
+* Notre accompagnement.
+
+Section 8 — Our Process
+
+Présenter le processus de travail :
+
+* Discovery.
+* Planning.
+* Design.
+* Development.
+* Testing.
+* Deployment.
+* Support.
+
+Section 9 — Technologies
+
+Présenter les technologies réellement utilisées et maîtrisées par l’entreprise.
+
+Organiser par catégories :
+
+* Frontend.
+* Backend.
+* Mobile.
+* Databases.
+* Cloud.
+* Design.
+
+Section 10 — Insights
+
+Présenter les derniers articles et actualités.
+
+Section 11 — FAQ Preview
+
+Afficher quelques questions fréquentes et un lien vers la page FAQ.
+
+Section 12 — Final CTA
+
+Titre :
+
+“Have an Idea? Let’s Build It.”
+
+Bouton : Start a Project.
+
+Section 13 — Footer
+
+* Logo.
+* Présentation courte.
+* Navigation.
+* Services.
+* Portfolio.
+* Digital Products.
+* Coordonnées.
+* Réseaux sociaux.
+* Sélecteur de langue.
+* Informations légales.
+* Copyright.
+
+6. Pages de description des services
+
+Il faut une page détaillée pour chaque service. Ces pages doivent avoir une structure commune, tout en permettant un contenu spécifique.
+
+Service 1 — Software Development
+
+Présentation : conception et développement de logiciels personnalisés répondant aux besoins des entreprises et organisations.
+
+Sections :
+
+* Service Hero.
+* What Is Software Development?
+* Problems We Solve.
+* Our Software Solutions.
+* Key Capabilities.
+* Development Methodology.
+* Technologies.
+* Related Projects.
+* FAQ.
+* CTA.
+
+Exemples de solutions à présenter :
+
+* Logiciels de gestion.
+* Systèmes administratifs.
+* ERP et CRM personnalisés.
+* Automatisation des processus.
+* Applications métiers.
+* Systèmes de gestion de données.
+
+Service 2 — Web Development
+
+Sections :
+
+* Web Development Hero.
+* Overview.
+* Types of Websites.
+* Web Applications.
+* E-commerce Solutions.
+* Responsive Design.
+* Security and Performance.
+* Technologies.
+* Related Projects.
+* FAQ.
+* CTA.
+
+Service 3 — Mobile App Development
+
+Sections :
+
+* Mobile Development Hero.
+* Overview.
+* Android Applications.
+* iOS Applications.
+* Cross-platform Development.
+* UI/UX and Mobile Experience.
+* Development Process.
+* Technologies.
+* Related Projects.
+* FAQ.
+* CTA.
+
+Service 4 — UI/UX Design
+
+Sections :
+
+* UI/UX Hero.
+* Our Design Philosophy.
+* User Research.
+* Wireframing.
+* Interface Design.
+* Prototyping.
+* Design Systems.
+* Usability.
+* Related Projects.
+* FAQ.
+* CTA.
+
+Service 5 — IT Solutions
+
+Sections :
+
+* IT Solutions Hero.
+* Overview.
+* Technology Consulting.
+* IT Implementation.
+* Digital Infrastructure.
+* Technical Support.
+* Our Approach.
+* Related Projects.
+* FAQ.
+* CTA.
+
+Service 6 — Systems Integration
+
+Sections :
+
+* Systems Integration Hero.
+* Overview.
+* API Integration.
+* Application Integration.
+* Database Integration.
+* Data Synchronization.
+* Connected Systems.
+* Security and Reliability.
+* Related Projects.
+* FAQ.
+* CTA.
+
+Fonctionnement des pages de services
+
+L’administrateur doit pouvoir :
+
+* Ajouter un nouveau service.
+* Modifier un service.
+* Supprimer un service.
+* Modifier son image principale.
+* Modifier son icône.
+* Modifier son titre et sa description.
+* Gérer ses sections.
+* Ajouter des images et vidéos.
+* Associer des projets.
+* Modifier les FAQ.
+* Gérer les traductions anglaises et françaises.
+* Publier ou dépublier la page.
+
+7. Pages de description du Portfolio
+
+Le Portfolio est une galerie professionnelle des travaux de Synkron IS.
+
+Il doit permettre aux visiteurs de découvrir les réalisations et de comprendre le travail accompli.
+
+Page principale Portfolio
+
+Sections :
+
+* Portfolio Hero.
+* Introduction.
+* Project Categories.
+* Featured Projects.
+* All Projects.
+* Technologies Used.
+* CTA.
+
+Filtres
+
+* All Projects.
+* Websites.
+* Web Applications.
+* Mobile Applications.
+* Software & Systems.
+* UI/UX Design.
+* Other Projects.
+
+Page individuelle de chaque projet
+
+Chaque projet doit disposer d’une véritable page détaillée.
+
+Structure recommandée :
+
+01. Project Hero
+
+* Nom du projet.
+* Image de couverture.
+* Catégorie.
+* Courte présentation.
+* Statut du projet, si pertinent.
+
+02. Project Overview
+
+* Contexte.
+* Présentation.
+* Objectif principal.
+
+03. The Challenge
+
+Décrire le problème auquel le projet devait répondre.
+
+04. Our Approach
+
+Présenter la démarche suivie par Synkron IS.
+
+05. The Solution
+
+Décrire la solution développée.
+
+06. Features
+
+Présenter les principales fonctionnalités.
+
+07. Technologies Used
+
+Afficher les technologies utilisées dans ce projet.
+
+08. Visual Showcase
+
+Galerie :
+
+* Captures d’écran.
+* Images.
+* Vidéos.
+* Démonstrations, si disponibles.
+
+09. Results & Impact
+
+Présenter les résultats réels, sans inventer de statistiques.
+
+10. Project Information
+
+* Date ou période.
+* Type de projet.
+* Catégorie.
+* Rôle de Synkron IS.
+* Statut.
+
+11. Related Projects
+
+Afficher d’autres réalisations.
+
+12. CTA
+
+“Have a Similar Project?”
+
+Gestion administrative
+
+L’administrateur doit pouvoir créer une fiche projet sans intervention technique.
+
+Il pourra :
+
+* Ajouter un projet.
+* Modifier les informations.
+* Télécharger les images.
+* Ajouter une galerie.
+* Ajouter une vidéo.
+* Définir les catégories.
+* Associer les technologies.
+* Gérer les traductions.
+* Choisir les projets mis en avant.
+* Publier, dépublier ou archiver.
+
+8. Pages de description des Digital Products
+
+Section stratégique
+
+Cette section doit être indépendante du Portfolio.
+
+La différence est importante :
+
+* Le Portfolio montre les projets réalisés.
+* Digital Products présente les produits numériques développés par Synkron IS.
+
+Un produit peut être un logiciel, une application, une plateforme ou un outil numérique proposé sous une marque spécifique.
+
+Page principale Digital Products
+
+Sections :
+
+* Digital Products Hero.
+* Introduction.
+* Featured Products.
+* All Products.
+* Product Categories.
+* Why Our Products.
+* CTA.
+
+Catégories possibles
+
+* Business Software.
+* Management Systems.
+* Productivity Tools.
+* Web Applications.
+* Mobile Applications.
+* Digital Platforms.
+
+Les catégories pourront être modifiées depuis l’administration.
+
+Page individuelle d’un produit
+
+Chaque produit aura une page spécifique.
+
+01. Product Hero
+
+* Nom du produit.
+* Logo.
+* Image principale.
+* Slogan.
+* Description courte.
+* Bouton Visit Product ou Learn More, selon le cas.
+
+02. Product Overview
+
+Présentation détaillée du produit.
+
+03. The Problem
+
+Quel problème le produit cherche-t-il à résoudre ?
+
+04. The Solution
+
+Comment fonctionne la solution ?
+
+05. Key Features
+
+Présentation des fonctionnalités principales.
+
+06. Product Screenshots
+
+Galerie d’interfaces et de démonstrations.
+
+07. Who Is It For?
+
+Public cible :
+
+* Entreprises.
+* Établissements.
+* Organisations.
+* Particuliers.
+* Autres catégories pertinentes.
+
+08. How It Works
+
+Explication du fonctionnement.
+
+09. Availability
+
+Informations sur la disponibilité :
+
+* In Development.
+* Coming Soon.
+* Available.
+* Beta.
+* Discontinued.
+
+10. Pricing
+
+Uniquement si le produit dispose d’une offre commerciale publique.
+
+11. FAQ
+
+Questions fréquentes.
+
+12. Related Products
+
+Autres produits de Synkron IS.
+
+13. CTA
+
+“Discover the Product” ou “Get Started”.
+
+Fonctionnalités de gestion
+
+L’administrateur pourra :
+
+* Créer des produits.
+* Ajouter un nom et un logo.
+* Ajouter une description.
+* Ajouter des captures d’écran.
+* Gérer les fonctionnalités.
+* Définir le statut.
+* Ajouter un lien vers le produit.
+* Ajouter une documentation.
+* Gérer les tarifs si nécessaire.
+* Définir une catégorie.
+* Gérer les traductions.
+* Choisir les produits mis en avant.
+
+9. Espace d’administration — Synkron IS Admin
+
+Fonctionnalité majeure
+
+C’est l’une des parties les plus importantes du projet.
+
+Je ne veux pas que l’administration soit simplement une page cachée avec quelques boutons. Je recommande de développer un véritable CMS (Content Management System), c’est-à-dire un système permettant de contrôler le contenu et les paramètres du site depuis une interface centralisée.
+
+L’objectif est que tu puisses gérer presque tout le site sans ouvrir VS Code ni modifier le code source.
+
+9.1. Accès à l’administration
+
+L’espace d’administration doit avoir une adresse distincte :
+
+/admin
+
+La page de connexion sera :
+
+/admin/login
+
+Interface de connexion
+
+Éléments :
+
+* Logo Synkron IS.
+* Titre « Administration Portal ».
+* Champ Username / Admin ID.
+* Champ Password / Access Code.
+* Bouton Show / Hide Password.
+* Bouton Sign In.
+* Message d’erreur en cas d’identifiants incorrects.
+* Indicateur de chargement.
+* Protection contre les tentatives répétées.
+
+L’identifiant et le code d’accès que tu as communiqués devront être configurés côté serveur, jamais écrits directement dans le code HTML ou JavaScript public.
+
+Sécurité importante : si le code communiqué correspond à un véritable mot de passe déjà utilisé, je recommande de le remplacer avant la mise en production. Il doit être stocké sous forme de hash sécurisé et non en clair.
+
+Il faudra également prévoir une procédure de récupération d’accès sécurisée.
+
+9.2. Dashboard — Tableau de bord
+
+Après connexion, l’administrateur arrive sur le Dashboard.
+
+Il doit obtenir une vue générale de l’activité du site.
+
+Informations principales
+
+* Nombre de services publiés.
+* Nombre de projets publiés.
+* Nombre de produits numériques.
+* Nombre d’articles.
+* Nombre de messages reçus.
+* Nombre de demandes de projets.
+* Contenus en brouillon.
+* Dernières modifications.
+
+Activité récente
+
+Afficher une liste chronologique :
+
+* Service modifié.
+* Projet ajouté.
+* Produit publié.
+* Article modifié.
+* Message reçu.
+* Demande de projet reçue.
+
+Raccourcis
+
+* Add New Service.
+* Add New Project.
+* Add New Product.
+* Write an Article.
+* View Messages.
+* Edit Homepage.
+
+Le Dashboard doit rester épuré : quelques indicateurs utiles plutôt qu’une multitude de graphiques inutiles.
+
+9.3. Navigation administrative
+
+Je recommande une barre latérale fixe sur ordinateur et un menu adapté aux appareils mobiles.
+
+S
+
+SYNKRON ADMIN
+
+MAIN MENU
+
+Dashboard
+
+Homepage Management
+
+Services
+
+Portfolio
+
+Digital Products
+
+Team Management
+
+Insights / Blog
+
+Messages & Inquiries
+
+Media Library
+
+Languages & Translations
+
+Site Settings
+
+Analytics
+
+Security & Access
+
+Logout
+
+Architecture indicative de la navigation de l’administration.
+
+9.4. Homepage Management
+
+Cette section permettra de gérer la page d’accueil.
+
+Fonctionnalités :
+
+* Modifier le Hero.
+* Modifier les titres.
+* Modifier les descriptions.
+* Changer les images.
+* Modifier les boutons et leurs destinations.
+* Ajouter ou retirer des sections.
+* Réorganiser les sections.
+* Activer ou désactiver une section.
+* Modifier les projets mis en avant.
+* Modifier les services mis en avant.
+* Modifier les produits mis en avant.
+* Modifier les témoignages, lorsqu’ils existent.
+* Gérer les CTA.
+* Prévisualiser les modifications.
+
+Je recommande un système de blocs configurables plutôt qu’un éditeur totalement libre qui risquerait de casser la mise en page.
+
+9.5. Services Management
+
+Une interface permettant de gérer tous les services.
+
+Actions :
+
+* Create Service.
+* Edit Service.
+* Delete Service.
+* Duplicate Service.
+* Publish / Unpublish.
+* Manage Categories.
+* Upload Images.
+* Manage Features.
+* Manage FAQ.
+* Manage SEO.
+* Manage Translations.
+
+Chaque service doit disposer de son propre éditeur de contenu.
+
+9.6. Portfolio Management
+
+Gestion complète des projets.
+
+Actions :
+
+* Add Project.
+* Edit Project.
+* Delete Project.
+* Duplicate Project.
+* Upload Cover Image.
+* Manage Gallery.
+* Add Videos.
+* Manage Categories.
+* Add Technologies.
+* Set Featured Project.
+* Publish / Unpublish.
+* Manage Translations.
+
+9.7. Digital Products Management
+
+Gestion indépendante des produits numériques.
+
+Actions :
+
+* Add Product.
+* Edit Product.
+* Delete Product.
+* Upload Product Logo.
+* Upload Screenshots.
+* Manage Product Features.
+* Manage Product Categories.
+* Manage Product Status.
+* Add Product Links.
+* Manage Pricing.
+* Manage Documentation.
+* Publish / Unpublish.
+* Manage Translations.
+
+9.8. Insights / Blog Management
+
+L’administrateur pourra créer et gérer les articles.
+
+Fonctionnalités :
+
+* Create Article.
+* Rich Text Editor.
+* Add Cover Image.
+* Insert Images.
+* Add Links.
+* Add Headings.
+* Add Categories.
+* Manage Authors.
+* Set Publication Date.
+* Save as Draft.
+* Schedule Publication.
+* Publish / Unpublish.
+* Manage SEO.
+* Manage Translations.
+
+L’éditeur devra être simple à utiliser, avec un aperçu du rendu final.
+
+9.9. Messages & Inquiries
+
+Toutes les demandes reçues depuis le site doivent être accessibles dans l’administration.
+
+Deux catégories principales :
+
+Contact Messages
+
+Messages provenant du formulaire général.
+
+Project Inquiries
+
+Demandes détaillées de projets.
+
+Pour chaque message, afficher :
+
+* Nom.
+* Adresse e-mail.
+* Téléphone si fourni.
+* Entreprise.
+* Type de service.
+* Message.
+* Date de réception.
+* Langue utilisée.
+
+Prévoir les statuts :
+
+* New.
+* Read.
+* In Progress.
+* Replied.
+* Closed.
+* Archived.
+
+Fonctionnalités supplémentaires :
+
+* Recherche.
+* Filtres.
+* Notes internes.
+* Assignation à un membre de l’équipe, si plusieurs administrateurs sont configurés.
+* Export des demandes.
+* Suppression contrôlée.
+
+Il faudra également prévoir des notifications de nouvelles demandes.
+
+9.10. Media Library
+
+Une bibliothèque centralisée de fichiers.
+
+Elle permettra de gérer :
+
+* Images.
+* Logos.
+* Icônes.
+* Vidéos.
+* Documents PDF.
+* Documents de présentation.
+
+Fonctionnalités :
+
+* Upload.
+* Preview.
+* Search.
+* Rename.
+* Replace.
+* Delete.
+* Organisation par dossiers ou catégories.
+* Gestion des formats et tailles.
+* Texte alternatif pour les images.
+
+Les fichiers utilisés sur le site ne doivent pas être supprimés accidentellement sans avertissement sur leurs dépendances.
+
+9.11. Languages & Translations
+
+Gestion du contenu anglais et français.
+
+L’administration devra permettre :
+
+* De modifier le contenu anglais.
+* De modifier le contenu français.
+* De vérifier les traductions manquantes.
+* De publier indépendamment chaque langue.
+* De voir les contenus non traduits.
+* De gérer les métadonnées SEO dans les deux langues.
+
+Un contenu anglais peut être publié même si sa traduction française est encore en préparation. Le site doit alors gérer proprement la disponibilité de chaque version.
+
+9.12. Site Settings
+
+Cette section permettra de modifier les informations générales.
+
+Paramètre	Gestion
+Site name	Nom du site
+Logo	Logo principal
+Favicon	Icône du navigateur
+Default language	Anglais
+Available languages	Anglais et français
+Contact email	E-mail officiel
+Phone	Téléphone
+WhatsApp	Numéro WhatsApp
+Social links	Réseaux sociaux
+Footer	Contenu du pied de page
+SEO defaults	Paramètres SEO
+Cookie settings	Gestion des cookies
+
+9.13. Team Management
+
+Prévoir une gestion des membres de l’équipe :
+
+* Ajouter un membre.
+* Modifier son profil.
+* Ajouter une photo.
+* Définir sa fonction.
+* Ajouter une biographie.
+* Ajouter ses liens professionnels.
+* Définir sa visibilité publique.
+
+Cette section concerne la présentation publique de l’équipe. Elle ne doit pas automatiquement donner des droits d’administration aux personnes ajoutées.
+
+9.14. Analytics
+
+Un tableau de bord statistique pour suivre les performances du site.
+
+Indicateurs :
+
+* Visiteurs.
+* Pages les plus consultées.
+* Services les plus visités.
+* Projets les plus consultés.
+* Produits les plus consultés.
+* Langues utilisées.
+* Origine du trafic.
+* Demandes de contact.
+* Conversions des formulaires.
+
+Les statistiques doivent provenir d’une véritable solution de mesure, avec respect de la confidentialité des visiteurs.
+
+9.15. Security & Access
+
+Prévoir :
+
+* Modification du mot de passe.
+* Gestion des comptes administrateurs.
+* Rôles et permissions.
+* Historique des connexions.
+* Historique des modifications.
+* Sessions actives.
+* Déconnexion de toutes les sessions.
+* Protection contre les tentatives de connexion répétées.
+* Journal d’audit.
+
+Les rôles pourront être :
+
+Rôle	Autorisations
+Super Admin	Accès complet
+Administrator	Gestion générale selon permissions
+Editor	Gestion des contenus
+Translator	Gestion des traductions
+
+Pour commencer, un seul Super Admin peut gérer le site. Les autres rôles pourront être activés lorsque l’équipe sera prête.
+
+10. Bouton WhatsApp — Contact direct
+
+Toujours accessible
+
+Le site doit avoir un bouton WhatsApp flottant, visible sur toutes les pages publiques.
+
+Position
+
+* En bas à droite.
+* Au-dessus du bouton Back to Top lorsqu’ils sont tous deux visibles.
+* Avec un espacement suffisant des bords de l’écran.
+* Adapté aux smartphones.
+
+Comportement
+
+Au clic :
+
+* Ouvrir WhatsApp.
+* Diriger vers le numéro officiel de Synkron IS.
+* Préremplir un message.
+
+Exemple anglais :
+
+“Hello Synkron IS, I would like to know more about your services.”
+
+Exemple français :
+
+“Bonjour Synkron IS, je souhaiterais obtenir plus d’informations sur vos services.”
+
+Le message doit être adapté à la langue active.
+
+Gestion administrative
+
+L’administrateur pourra modifier :
+
+* Le numéro WhatsApp.
+* Le message anglais.
+* Le message français.
+* L’activation du bouton.
+* Sa visibilité sur les pages.
+
+Le numéro ne doit pas être inventé : il faudra intégrer le numéro professionnel officiel.
+
+11. Bouton Back to Top
+
+Le bouton doit également être disponible sur toutes les pages publiques.
+
+Fonctionnement
+
+* Invisible en haut de page.
+* Apparaît après un certain défilement.
+* Positionné en bas à droite.
+* Icône flèche vers le haut.
+* Animation discrète.
+* Défilement fluide vers le haut.
+* Fonctionnement sur ordinateur et mobile.
+
+Le bouton doit être suffisamment petit pour ne pas gêner la lecture.
+
+L’animation doit respecter les préférences de réduction des mouvements du visiteur.
+
+12. Footer et éléments communs
+
+Le footer doit être identique sur toutes les pages publiques, avec un contenu administrable.
+
+Organisation
+
+Column 1 — Brand
+
+* Logo Synkron IS.
+* Description de l’entreprise.
+* Réseaux sociaux.
+
+Column 2 — Explore
+
+* Home.
+* About Us.
+* Services.
+* Portfolio.
+* Digital Products.
+
+Column 3 — Services
+
+* Software Development.
+* Web Development.
+* Mobile App Development.
+* UI/UX Design.
+* IT Solutions.
+* Systems Integration.
+
+Column 4 — Contact
+
+* Email.
+* WhatsApp.
+* Contact page.
+* Start a Project.
+
+Bottom Footer
+
+* Copyright.
+* Privacy Policy.
+* Terms & Conditions.
+* Cookie Policy.
+* Language selector.
+
+13. Fonctionnalités générales supplémentaires
+
+Je recommande également d’intégrer ces fonctionnalités, qui sont importantes pour un site professionnel.
+
+Fonctionnalité	Description
+Global Search	Recherche dans les services, projets et produits
+Breadcrumbs	Indication du chemin de navigation
+Related Content	Contenus similaires
+Share	Partage des projets et articles
+Newsletter	Inscription aux actualités
+Cookie Consent	Gestion du consentement
+SEO	Optimisation des moteurs de recherche
+Sitemap	Plan du site
+Loading States	Chargement élégant
+Empty States	Messages lorsque rien n’est disponible
+Error Handling	Gestion des erreurs
+Form Validation	Validation des formulaires
+
+La recherche globale doit être simple et pouvoir distinguer les services, projets, produits et articles dans ses résultats.
+
+14. Architecture technique recommandée
+
+Pour que ce projet puisse évoluer, je déconseille de construire un simple site HTML avec des informations directement écrites dans les pages.
+
+Je recommande une architecture séparant le site public, le système d’administration et les données.
+
+SYNKRON IS WEBSITE
+
+Site public · EN / FR
+
+Public Frontend
+
+Pages, catalogues, formulaires
+
+Admin CMS
+
+Gestion du contenu et paramètres
+
+BACKEND / API
+
+Authentification · Permissions · Validation · Données
+
+Database
+
+Contenus, utilisateurs, messages
+
+Storage
+
+Images, vidéos, documents
+
+Stack technologique
+
+Partie	Technologie recommandée
+Frontend	Next.js / React
+Styling	Tailwind CSS
+Animations	Framer Motion
+Icons	Lucide
+Backend	Next.js API ou backend dédié
+Database	PostgreSQL
+ORM	Prisma
+Authentication	Auth.js ou solution équivalente
+Storage	Stockage objet compatible S3
+Rich Text Editor	TipTap
+Analytics	Plausible ou solution équivalente
+Deployment	Vercel ou hébergement compatible
+
+Cette architecture permettra de gérer les contenus, les utilisateurs, les médias, les traductions et les formulaires depuis un même système.
+
+Organisation des données
+
+Prévoir des collections ou tables distinctes pour :
+
+* Admin Users.
+* Roles & Permissions.
+* Services.
+* Service Translations.
+* Projects.
+* Project Translations.
+* Digital Products.
+* Product Translations.
+* Categories.
+* Technologies.
+* Articles.
+* Article Translations.
+* Team Members.
+* Contact Messages.
+* Project Inquiries.
+* Media Assets.
+* Site Settings.
+* Navigation.
+* Homepage Sections.
+* SEO Metadata.
+* Audit Logs.
+
+Les contenus doivent avoir des identifiants stables, des dates de création et de modification, un statut de publication et des versions linguistiques.
+
+15. Sécurité de l’administration
+
+Cette partie mérite une attention particulière, puisque l’administration contrôle l’ensemble du site.
+
+Les mesures obligatoires :
+
+* Authentification exclusivement côté serveur.
+* Mots de passe hashés avec Argon2id ou bcrypt correctement configuré.
+* HTTPS obligatoire.
+* Sessions sécurisées avec cookies HttpOnly, Secure et SameSite.
+* Protection contre les attaques par force brute.
+* Validation des données côté serveur.
+* Vérification des permissions pour chaque opération.
+* Protection contre les attaques CSRF lorsque nécessaire.
+* Journalisation des modifications.
+* Sauvegardes régulières de la base de données.
+* Gestion sécurisée des fichiers téléchargés.
+* Possibilité de révoquer les sessions.
+
+Point essentiel concernant tes identifiants : l’identifiant et le code que tu as proposés serviront de paramètres initiaux de configuration, mais ils ne seront jamais intégrés dans le code source public. Le premier accès devra permettre de configurer un mot de passe personnel sécurisé. L’administration ne doit jamais dépendre d’une simple vérification JavaScript dans le navigateur.
+
+16. SEO et référencement
+
+Chaque page doit disposer de ses propres paramètres SEO.
+
+Pour chaque page :
+
+* Meta Title.
+* Meta Description.
+* URL personnalisée.
+* Open Graph Image.
+* Canonical URL.
+* Langue.
+* Balises structurées adaptées.
+* Texte alternatif des images.
+
+Prévoir également :
+
+* Sitemap XML.
+* Robots.txt.
+* Redirections.
+* URLs propres.
+* Pages rapides.
+* Contenu unique en anglais et en français.
+
+L’objectif est que les services, projets et produits de Synkron IS puissent être correctement indexés sur Google.
+
+17. Responsive Design
+
+Le site doit être pensé pour plusieurs formats, et non simplement réduit à la taille d’un téléphone.
+
+Desktop
+
+Navigation complète, grands visuels et grilles.
+
+Tablet
+
+Disposition adaptée et navigation simplifiée.
+
+Mobile
+
+Navigation compacte, cartes verticales et boutons accessibles.
+
+Il faudra tester les différentes tailles d’écran, notamment les smartphones, puisque beaucoup de visiteurs consulteront le site depuis leur téléphone.
+
+18. Expérience utilisateur — règles à respecter
+
+Je veux que les règles suivantes soient appliquées à toutes les pages :
+
+* Une navigation compréhensible.
+* Un maximum de clarté.
+* Pas de sections inutiles.
+* Pas de textes interminables sur les pages d’accueil.
+* Des descriptions détaillées sur les pages individuelles.
+* Des boutons avec des intitulés explicites.
+* Des images cohérentes avec le contenu.
+* Des espacements harmonieux.
+* Des couleurs utilisées avec modération.
+* Des animations discrètes.
+* Des formulaires simples.
+* Des retours visuels après chaque action.
+
+Le site doit donner une impression de qualité dès les premières secondes.
+
+19. Plan de développement
+
+Je recommande de construire le projet en huit phases.
+
+* Phase 1 — Foundation & Design System
+    Définition de l’architecture, des couleurs, des typographies, des composants, de la navigation et du système multilingue.
+* Phase 2 — Public Website
+    Développement de la page d’accueil, des pages About, Contact, FAQ et des éléments communs.
+* Phase 3 — Services & Portfolio
+    Développement des catalogues et des pages individuelles de chaque service et projet.
+* Phase 4 — Digital Products
+    Développement du catalogue de produits numériques et des pages individuelles.
+* Phase 5 — Administration System
+    Authentification, Dashboard, CMS, gestion des pages, médias, projets, services et produits.
+* Phase 6 — Business Features
+    Formulaires, demandes de projets, WhatsApp, newsletter, analytics et notifications.
+* Phase 7 — SEO & Security
+    Référencement, sécurité, performances, accessibilité et sauvegardes.
+* Phase 8 — Testing & Deployment
+    Tests complets, corrections, validation mobile et ordinateur, puis mise en production.
+
+20. Critères de validation du projet final
+
+Avant de considérer le site comme terminé, il faudra vérifier les éléments suivants.
+
+Checklist de livraison
+
+0/17
+
+La page d’accueil est complète et intuitive.
+
+Les pages de services sont dynamiques et administrables.
+
+Chaque projet dispose de sa propre page détaillée.
+
+Chaque produit numérique dispose de sa propre page détaillée.
+
+Les langues anglaise et française fonctionnent sur toutes les pages.
+
+La langue anglaise est sélectionnée par défaut.
+
+Le changement de langue conserve la page consultée.
+
+L’administration est sécurisée côté serveur.
+
+Les contenus peuvent être ajoutés, modifiés et supprimés.
+
+Les modifications peuvent être prévisualisées avant publication.
+
+Les images et documents sont gérés depuis la Media Library.
+
+Les formulaires enregistrent réellement les demandes.
+
+Le bouton WhatsApp fonctionne sur toutes les pages publiques.
+
+Le bouton Back to Top fonctionne correctement.
+
+Le site est responsive sur mobile, tablette et ordinateur.
+
+Le SEO, les performances et l’accessibilité sont vérifiés.
+
+Les sauvegardes et journaux d’administration fonctionnent.
+
+21. Résultat final attendu
+
+À la fin, Synkron IS doit disposer de deux environnements complémentaires :
+
+01. Public Website
+
+Une plateforme professionnelle accessible à tous les visiteurs.
+
+* Présentation de l’entreprise.
+* Services et descriptions détaillées.
+* Portfolio et études de projets.
+* Digital Products.
+* Informations et actualités.
+* Contact et demandes de projets.
+* Anglais et français.
+
+02. Admin Dashboard
+
+Un espace privé pour contrôler le site.
+
+* Gestion des pages.
+* Gestion des services.
+* Gestion des projets.
+* Gestion des produits.
+* Gestion des articles.
+* Gestion des traductions.
+* Gestion des médias.
+* Gestion des demandes.
+* Gestion des paramètres.
+* Gestion des accès.
+
+22. Décisions de conception à retenir
+
+Voici les décisions que je recommande de fixer pour éviter les incohérences pendant le développement :
+
+Élément	Décision
+Nom	Synkron Informatics Services
+Langue par défaut	Anglais
+Deuxième langue	Français
+Design	Apple-inspired
+Effet visuel	Liquid Glass subtil
+Thème	Dark par défaut
+Couleurs	Noir, mauve, bleu, blanc
+Typographie	Space Grotesk + DM Sans
+Navigation	Simple et épurée
+Services	Pages individuelles
+Portfolio	Pages individuelles
+Digital Products	Pages individuelles
+Administration	CMS centralisé
+Contact rapide	WhatsApp flottant
+Navigation rapide	Back to Top
+Responsive	Mobile, tablette, ordinateur
+
+Ma recommandation finale : ne construisons plus Synkron IS comme une simple page vitrine. Construisons-le comme une véritable plateforme web administrable, évolutive et professionnelle, dont chaque élément peut être géré depuis l’espace Admin.
+
+C’est cette architecture qui permettra à l’entreprise d’ajouter de nouveaux services, de nouveaux projets et de nouveaux produits numériques sans devoir reconstruire le site à chaque fois.
+
+Le document ci-dessus constitue la spécification fonctionnelle et technique de référence pour le développement de Synkron IS Website 2.0.
+
+16
+
+16
+
+16

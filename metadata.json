@@ -1,0 +1,6 @@
+{
+  "name": "Synkron IS — Website 2.0",
+  "description": "Official institutional platform, bilingual service & product catalog, portfolio showcase, and integrated CMS administration system for Synkron Informatics Services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
