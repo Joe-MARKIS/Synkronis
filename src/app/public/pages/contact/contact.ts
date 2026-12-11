@@ -5,42 +5,47 @@ import {MatIconModule} from '@angular/material/icon';
 import {CmsStore} from '../../../core/services/cms-store';
 import {I18nService} from '../../../core/services/i18n';
 import {Breadcrumbs} from '../../../shared/components/breadcrumbs/breadcrumbs';
+import {RevealDirective} from '../../../shared/directives/reveal.directive';
+import {SpotlightDirective} from '../../../shared/directives/spotlight.directive';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-contact-page',
-  imports: [ReactiveFormsModule, RouterLink, MatIconModule, Breadcrumbs],
+  imports: [ReactiveFormsModule, RouterLink, MatIconModule, Breadcrumbs, RevealDirective, SpotlightDirective],
   template: `
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <div class="lg:col-span-5 space-y-6">
+    <section class="relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="pointer-events-none absolute -top-24 -right-16 w-96 h-96 rounded-full bg-[#38BDF8]/10 blur-[130px]"></div>
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div appReveal class="lg:col-span-5 space-y-6">
           <app-breadcrumbs [items]="[{label: i18n.dict().nav.contact}]" />
-          <p class="text-xs font-medium tracking-wide text-[#5C9DFF]">
+          <p class="text-xs font-medium tracking-wide text-[#38BDF8]">
             {{ i18n.dict().forms.contactEyebrow }}
           </p>
-          <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-white headline-balance">
+          <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight headline-balance text-gradient-brand">
             {{ i18n.dict().forms.contactHeading }}
           </h1>
-          <p class="text-base text-white/65 leading-relaxed">
+          <p class="text-base text-white/70 leading-relaxed">
             {{ i18n.dict().forms.contactSubtitle }}
           </p>
 
-          <div class="surface-card rounded-2xl p-6 space-y-4 text-sm">
+          <div appSpotlight class="surface-card rounded-2xl p-6 space-y-4 text-sm">
             <div>
               <p class="text-xs text-white/45 mb-1">Email</p>
               <a
-                [href]="'mailto:' + (store.settings()?.contactEmail || 'contact@synkronis.com')"
+                [href]="'mailto:' + (store.settings()?.contactEmail || 'johnbishik01@gmail.com')"
                 class="text-white hover:text-[#A879FF] transition-colors"
               >
-                {{ store.settings()?.contactEmail || 'contact@synkronis.com' }}
+                {{ store.settings()?.contactEmail || 'johnbishik01@gmail.com' }}
               </a>
             </div>
-            @if (store.settings()?.phone) {
-              <div>
-                <p class="text-xs text-white/45 mb-1">Phone / WhatsApp</p>
-                <p class="font-mono-nums text-white">{{ store.settings()?.phone }}</p>
-              </div>
-            }
+            <div>
+              <p class="text-xs text-white/45 mb-1">{{ i18n.lang() === 'fr' ? 'Téléphone / WhatsApp' : 'Phone / WhatsApp' }}</p>
+              <p class="font-mono-nums text-white">{{ store.settings()?.phone || '0902067932' }}</p>
+            </div>
+            <div>
+              <p class="text-xs text-white/45 mb-1">{{ i18n.lang() === 'fr' ? 'Adresse' : 'Address' }}</p>
+              <p class="text-white">{{ store.settings()?.address || 'Kinshasa' }}</p>
+            </div>
             <div class="pt-2 border-t border-white/[0.08]">
               <a
                 [routerLink]="i18n.link('/start-project')"
@@ -53,8 +58,10 @@ import {Breadcrumbs} from '../../../shared/components/breadcrumbs/breadcrumbs';
           </div>
         </div>
 
-        <div class="lg:col-span-7">
+        <div appReveal [revealDelay]="90" class="lg:col-span-7">
           <form
+            appSpotlight
+            spotlightColor="rgba(92, 157, 255, 0.12)"
             [formGroup]="form"
             (ngSubmit)="submit()"
             class="surface-card-elevated rounded-2xl p-7 sm:p-10 space-y-5"

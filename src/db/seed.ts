@@ -2,6 +2,7 @@ import {count} from 'drizzle-orm';
 import {db} from './index';
 import {
   articles,
+  clientReviews,
   mediaAssets,
   products,
   projects,
@@ -16,6 +17,12 @@ const IMG_ERP = '/src/assets/images/portfolio_enterprise_erp_1795465446844.jpg';
 const IMG_MOBILE = '/src/assets/images/portfolio_fintech_mobile_1795465448237.jpg';
 const IMG_PRODUCT = '/src/assets/images/product_synkron_pulse_1795465448038.jpg';
 const IMG_STUDIO = '/src/assets/images/about_studio_workspace_1795465448383.jpg';
+const IMG_SUPERCAR = '/src/assets/images/project_supercar_motors_1796390624129.jpg';
+const IMG_MOZ_MARKET = '/src/assets/images/product_moz_market_1796390624481.jpg';
+const IMG_MOZ_LEARN = '/src/assets/images/product_moz_learn_1796390626422.jpg';
+const IMG_EVENT_MASTER = '/src/assets/images/product_event_master_1796390625736.jpg';
+const IMG_PHARMA_GEST = '/src/assets/images/product_pharma_gest_1796390625862.jpg';
+const IMG_PHOTO_VIDEO = '/src/assets/images/service_photo_video_1796390626719.jpg';
 
 let seededPromise: Promise<void> | null = null;
 
@@ -29,7 +36,79 @@ export async function ensureSeeded(): Promise<void> {
   return seededPromise;
 }
 
+async function seedClientReviewsIfEmpty(): Promise<void> {
+  const [{value: reviewCount}] = await db.select({value: count()}).from(clientReviews);
+  if (Number(reviewCount) > 0) return;
+  await db.insert(clientReviews).values([
+    {
+      clientName: 'Jean-Luc Mbuyi',
+      company: 'My Supercar Motors',
+      roleEn: 'Managing Director',
+      roleFr: 'Directeur Général',
+      projectOrService: 'Web Applications',
+      rating: 5,
+      quoteEn:
+        'Synkron IS delivered a fast, structured export platform connecting our inventory in Japan and Dubai directly with buyers across Central Africa. Communication and technical execution were exemplary.',
+      quoteFr:
+        'Synkron IS a livré une plateforme d’exportation rapide et structurée reliant nos stocks au Japon et à Dubaï directement aux acheteurs en Afrique centrale. La réactivité et la qualité technique ont été exemplaires.',
+      avatarUrl: '',
+      published: true,
+      featured: true,
+      sortOrder: 1,
+    },
+    {
+      clientName: 'Sarah Kanku',
+      company: 'Kora Distribution Group',
+      roleEn: 'Operations Director',
+      roleFr: 'Directrice des Opérations',
+      projectOrService: 'Software Development',
+      rating: 5,
+      quoteEn:
+        'Our multi-warehouse inventory and invoicing used to rely on disconnected spreadsheets. The custom ERP built by Synkron IS cut reconciliation delays dramatically and gave leadership real-time visibility.',
+      quoteFr:
+        'Notre gestion multi-entrepôts reposait sur des fichiers dispersés. L’ERP sur mesure conçu par Synkron IS a considérablement réduit nos délais et offert une visibilité en temps réel à la direction.',
+      avatarUrl: '',
+      published: true,
+      featured: true,
+      sortOrder: 2,
+    },
+    {
+      clientName: 'David Mutombo',
+      company: 'NovaPay Financial',
+      roleEn: 'Head of Product',
+      roleFr: 'Responsable Produit',
+      projectOrService: 'Mobile App Development',
+      rating: 5,
+      quoteEn:
+        'From UI/UX prototyping to production release, their engineering discipline stood out. Our mobile wallet adoption accelerated right after launch thanks to the clean, intuitive interface.',
+      quoteFr:
+        'Du prototypage UI/UX au déploiement en production, leur rigueur d’ingénierie a fait la différence. L’adoption de notre portefeuille mobile a décollé dès le lancement grâce à une interface fluide.',
+      avatarUrl: '',
+      published: true,
+      featured: true,
+      sortOrder: 3,
+    },
+    {
+      clientName: 'Nadia Tshimanga',
+      company: 'Atlas Freight Systems',
+      roleEn: 'Logistics Coordinator',
+      roleFr: 'Coordinatrice Logistique',
+      projectOrService: 'Systems Integration',
+      rating: 5,
+      quoteEn:
+        'Integrating customs tracking with client notifications transformed our daily workflow. Synkron IS listens closely to operational realities and ships dependable software.',
+      quoteFr:
+        'L’intégration du suivi douanier avec les notifications clients a transformé notre quotidien. Synkron IS comprend les réalités terrain et livre des systèmes fiables.',
+      avatarUrl: '',
+      published: true,
+      featured: true,
+      sortOrder: 4,
+    },
+  ]);
+}
+
 async function runSeed(): Promise<void> {
+  await seedClientReviewsIfEmpty();
   const [{value: serviceCount}] = await db.select({value: count()}).from(services);
   if (Number(serviceCount) > 0) {
     return;
@@ -958,6 +1037,294 @@ async function runSeed(): Promise<void> {
         },
       },
     },
+    {
+      slug: 'photography-videography',
+      category: 'Creative & Media Production',
+      icon: 'photo_camera',
+      coverImage: IMG_PHOTO_VIDEO,
+      technologies: ['4K Cinema', 'DaVinci Resolve', 'Lightroom', 'Adobe Premiere', 'Drone FPV'],
+      relatedProjectSlugs: ['my-supercar-motors'],
+      sortOrder: 7,
+      featured: true,
+      publishedEn: true,
+      publishedFr: true,
+      translations: {
+        en: {
+          title: 'Photography & Videography',
+          tagline: 'High-impact commercial visuals, corporate film production, and event coverage.',
+          summary:
+            'Professional photography, 4K promotional videos, product shoots, and corporate storytelling tailored for modern brands.',
+          whatIs:
+            'Strong engineering and products deserve visual storytelling at the same standard. Our creative production team directs commercial photo shoots, executive portraits, product films, and event coverage designed for web, social, and corporate communication.',
+          problemsSolved: [
+            'Generic stock imagery that weakens brand trust and recognition',
+            'Low-engagement product launches without dedicated video assets',
+            'Inconsistent visual quality across digital platforms and print materials',
+            'Lack of cohesive coverage for corporate summits, showrooms, and brand events',
+          ],
+          solutions: [
+            {
+              title: 'Commercial & Product Photography',
+              description:
+                'Studio and on-location photography for vehicles, retail catalogs, teams, and corporate spaces.',
+            },
+            {
+              title: '4K Brand & Promotional Videography',
+              description:
+                'Scripted brand films, product teasers, testimonials, and vertical formats optimized for social reach.',
+            },
+            {
+              title: 'Event Coverage & Post-Production',
+              description:
+                'Multi-camera capture for conferences and launches with color grading, sound design, and motion graphics.',
+            },
+          ],
+          capabilities: [
+            '4K Video Production & Color Grading',
+            'Commercial & Automotive Photography',
+            'Corporate & Executive Portraiture',
+            'Motion Graphics & Social Video Cuts',
+          ],
+          methodology: [
+            {
+              step: '01. Creative Brief & Shot List',
+              description: 'Defining visual mood, locations, key messages, and deliverables.',
+            },
+            {
+              step: '02. Production & Direction',
+              description: 'On-site lighting, multi-angle filming, and guided photography sessions.',
+            },
+            {
+              step: '03. Editing & Color Grading',
+              description: 'Precision retouching, audio mastering, and cinematic finishing.',
+            },
+            {
+              step: '04. Multi-Format Delivery',
+              description: 'Delivering web, social, and print-ready exports organized for immediate use.',
+            },
+          ],
+          faqs: [
+            {
+              question: 'Do you handle both filming and post-production editing?',
+              answer:
+                'Yes. Synkron IS manages the entire workflow from creative direction and shooting to editing, color grading, and final exports.',
+            },
+          ],
+          seoTitle: 'Photography & Videography — Synkron IS',
+          seoDescription:
+            'Commercial photography, 4K brand videography, and event production services by Synkron IS.',
+        },
+        fr: {
+          title: 'Photographie & Vidéographie',
+          tagline: 'Des productions visuelles percutantes pour valoriser votre marque et vos produits.',
+          summary:
+            'Reportages photo professionnels, vidéos promotionnelles 4K, shooting produits et couverture événementielle.',
+          whatIs:
+            'Une offre technologique ou commerciale d’excellence mérite une image à la hauteur. Notre pôle média réalise des séances photo professionnelles, films d’entreprise, présentations produits et captations événementielles prêts pour le web et les réseaux sociaux.',
+          problemsSolved: [
+            'Visuels génériques qui nuisent à la crédibilité et à l’identité de marque',
+            'Lancements de produits ou services sans supports vidéo engageants',
+            'Manque de cohérence visuelle entre site web, réseaux sociaux et supports print',
+            'Absence de couverture professionnelle lors de conférences et événements d’entreprise',
+          ],
+          solutions: [
+            {
+              title: 'Photographie Commerciale & Corporate',
+              description:
+                'Prises de vue en studio ou sur site pour vos équipes, locaux, véhicules et catalogues.',
+            },
+            {
+              title: 'Vidéographie 4K & Films de Marque',
+              description:
+                'Spots publicitaires, présentations produits, interviews clients et formats courts dynamiques.',
+            },
+            {
+              title: 'Couverture Événementielle & Montage',
+              description:
+                'Captation multi-caméras, étalonnage cinéma, mixage audio et habillage graphique.',
+            },
+          ],
+          capabilities: [
+            'Production Vidéo 4K & Étalonnage',
+            'Shooting Produits & Automobile',
+            'Portraits Corporate & Reportages',
+            'Montage, Sound Design & Formats Sociaux',
+          ],
+          methodology: [
+            {
+              step: '01. Brief & Repérage',
+              description: 'Définition de la ligne artistique, du découpage et des objectifs.',
+            },
+            {
+              step: '02. Tournage & Prises de Vue',
+              description: 'Mise en lumière soignée, cadrage multi-angles et direction sur site.',
+            },
+            {
+              step: '03. Post-Production',
+              description: 'Retouche photo, montage rythmé, étalonnage et sound design.',
+            },
+            {
+              step: '04. Livraison Multi-Formats',
+              description: 'Remise des visuels optimisés pour votre site web, campagnes et écrans.',
+            },
+          ],
+          faqs: [
+            {
+              question: 'Prenez-vous en charge le tournage ainsi que le montage complet ?',
+              answer:
+                'Oui. Nous assurons toute la chaîne de production, de la préparation créative jusqu’aux exports finaux prêts à diffuser.',
+            },
+          ],
+          seoTitle: 'Photographie & Vidéographie — Synkron IS',
+          seoDescription:
+            'Services professionnels de photographie, production vidéo 4K et couverture événementielle par Synkron IS.',
+        },
+      },
+    },
+    {
+      slug: 'digital-marketing',
+      category: 'Growth & Digital Strategy',
+      icon: 'campaign',
+      coverImage: IMG_PRODUCT,
+      technologies: ['Google Ads', 'Meta Ads', 'SEO/Analytics', 'CRM Funnels', 'Content Strategy'],
+      relatedProjectSlugs: ['my-supercar-motors'],
+      sortOrder: 8,
+      featured: true,
+      publishedEn: true,
+      publishedFr: true,
+      translations: {
+        en: {
+          title: 'Digital Marketing',
+          tagline: 'Data-driven acquisition, brand visibility, and measurable customer growth.',
+          summary:
+            'SEO optimization, paid media campaigns, social media management, and conversion-focused digital strategy.',
+          whatIs:
+            'Building a great website or product is only half the journey—customers need to find and trust you. We design structured acquisition campaigns, search visibility strategies, and conversion funnels aligned with measurable commercial objectives.',
+          problemsSolved: [
+            'Strong products and websites receiving low qualified traffic',
+            'Ad spend wasted on poorly targeted campaigns with unclear ROI',
+            'Inconsistent social media presence that fails to convert inquiries',
+            'Lack of analytics visibility across acquisition channels',
+          ],
+          solutions: [
+            {
+              title: 'Search Engine Optimization (SEO)',
+              description:
+                'Technical audits, keyword positioning, and structured content for sustainable organic visibility.',
+            },
+            {
+              title: 'Targeted Paid Media (Meta & Google Ads)',
+              description:
+                'Audience segmentation, ad creative testing, and conversion tracking to lower acquisition costs.',
+            },
+            {
+              title: 'Social Media & Content Strategy',
+              description:
+                'Editorial calendars, brand storytelling, and lead-capture workflows connected to WhatsApp and CRM.',
+            },
+          ],
+          capabilities: [
+            'SEO & Local Search Positioning',
+            'Paid Acquisition & Retargeting',
+            'Editorial & Social Media Management',
+            'Conversion Analytics & Funnel Optimization',
+          ],
+          methodology: [
+            {
+              step: '01. Market & Audience Audit',
+              description: 'Analyzing competitors, buyer intent, and existing conversion paths.',
+            },
+            {
+              step: '02. Campaign & Funnel Setup',
+              description: 'Structuring landing pages, tracking pixels, and ad creatives.',
+            },
+            {
+              step: '03. Launch & Optimization',
+              description: 'Continuous A/B testing, bid refinement, and budget allocation.',
+            },
+            {
+              step: '04. Transparent Reporting',
+              description: 'Clear monthly KPI reviews focused on leads, cost per acquisition, and growth.',
+            },
+          ],
+          faqs: [
+            {
+              question: 'Can digital marketing campaigns connect directly to WhatsApp or our website?',
+              answer:
+                'Yes. We structure landing pages and ad campaigns to drive qualified leads directly to your site forms or WhatsApp business desk.',
+            },
+          ],
+          seoTitle: 'Digital Marketing — Synkron IS',
+          seoDescription:
+            'SEO, paid advertising, social media growth, and conversion strategy by Synkron IS.',
+        },
+        fr: {
+          title: 'Marketing Numérique',
+          tagline: 'Visibilité ciblée, acquisition qualifiée et croissance mesurable de votre activité.',
+          summary:
+            'Référencement SEO, campagnes publicitaires Meta & Google Ads, stratégie réseaux sociaux et tunnels de conversion.',
+          whatIs:
+            'Concevoir un excellent site ou produit ne suffit pas : il faut attirer les bons clients et transformer leur intérêt en demandes concrètes. Nous pilotons votre présence digitale avec des campagnes structurées, un suivi analytique rigoureux et des contenus orientés conversion.',
+          problemsSolved: [
+            'Sites web performants mais manquant de trafic qualifié et de visibilité',
+            'Budgets publicitaires dépensés sans ciblage précis ni retour mesurable',
+            'Communication irrégulière sur les réseaux sociaux sans génération de prospects',
+            'Absence d’indicateurs clairs pour suivre l’origine des ventes et contacts',
+          ],
+          solutions: [
+            {
+              title: 'Référencement Naturel (SEO)',
+              description:
+                'Optimisation technique, sémantique et locale pour positionner durablement vos services sur Google.',
+            },
+            {
+              title: 'Publicité Ciblée (Meta & Google Ads)',
+              description:
+                'Création de campagnes performantes avec tests visuels et suivi précis du coût par prospect.',
+            },
+            {
+              title: 'Gestion des Réseaux Sociaux & Contenu',
+              description:
+                'Calendriers éditoriaux, création de contenus visuels et conversion directe vers WhatsApp ou votre site.',
+            },
+          ],
+          capabilities: [
+            'Stratégie SEO & Visibilité Locale',
+            'Campagnes Sponsorisées & Retargeting',
+            'Social Media & Marketing de Contenu',
+            'Tracking Analytique & Optimisation Conversion',
+          ],
+          methodology: [
+            {
+              step: '01. Audit & Positionnement',
+              description: 'Analyse de votre marché, de vos concurrents et des requêtes clients.',
+            },
+            {
+              step: '02. Mise en Place & Tracking',
+              description: 'Configuration des pixels, pages d’atterrissage et visuels publicitaires.',
+            },
+            {
+              step: '03. Pilotage & Optimisation',
+              description: 'Ajustements continus des audiences, messages et enchères.',
+            },
+            {
+              step: '04. Reporting Clair',
+              description: 'Bilans réguliers centrés sur les contacts générés et le retour sur investissement.',
+            },
+          ],
+          faqs: [
+            {
+              question: 'Pouvez-vous orienter les campagnes directement vers WhatsApp ou notre site ?',
+              answer:
+                'Oui. Nos campagnes sont configurées pour générer des prises de contact directes via votre formulaire web ou votre ligne WhatsApp.',
+            },
+          ],
+          seoTitle: 'Marketing Numérique — Synkron IS',
+          seoDescription:
+            'Stratégie digitale, SEO, publicité en ligne et acquisition client par Synkron IS.',
+        },
+      },
+    },
   ]);
 
   await db.insert(projects).values([
@@ -1429,516 +1796,592 @@ async function runSeed(): Promise<void> {
         },
       },
     },
+    {
+      slug: 'my-supercar-motors',
+      category: 'Web Applications',
+      coverImage: IMG_SUPERCAR,
+      gallery: [IMG_SUPERCAR, IMG_ERP, IMG_STUDIO],
+      externalUrl: 'https://mysupercarmotors.com',
+      videoUrl: '',
+      technologies: ['TypeScript', 'Web Platform', 'CIF Logistics', 'PostgreSQL', 'SEO'],
+      period: '2025 – 2026',
+      status: 'Completed',
+      featured: true,
+      publishedEn: true,
+      publishedFr: true,
+      translations: {
+        en: {
+          title: 'My Supercar Motors',
+          shortDesc:
+            'International vehicle and luxury automobile export platform connecting Japan and Dubai hubs with DRC and East/Central Africa.',
+          overview:
+            'A full-featured digital automotive showcase and export portal built for My Supercar Motors, enabling buyers to browse inspected SUVs, sedans, and supercars with transparent CIF quoting and maritime tracking.',
+          objective:
+            'Provide an intuitive vehicle catalog, instant proforma and CIF quote requests, and transparent shipping documentation for international buyers.',
+          challenge:
+            'Cross-border vehicle buyers needed verified inspection data, clear port-to-port pricing, and trusted guidance across corridors such as Matadi, Dar es Salaam, and Mombasa.',
+          approach:
+            'Synkron IS designed a high-trust automotive interface pairing clean filtering with direct commercial inquiry flows and structured logistics transparency.',
+          solution:
+            'Delivered a responsive web platform showcasing available inventory, vehicle inspection guarantees, CIF calculations, and direct advisor contact.',
+          features: [
+            'International vehicle catalog with detailed specifications',
+            'CIF quoting and proforma invoice request workflow',
+            'Inspection report visibility and powertrain warranty highlights',
+            'Port corridor tracking guidance for DRC and neighboring markets',
+          ],
+          results: [
+            'Streamlined vehicle discovery and export inquiries from Japan & Dubai',
+            'Higher buyer confidence through clear inspection and shipping transparency',
+            'Fast, mobile-ready browsing experience across African corridors',
+          ],
+          role: 'Web Engineering, UI/UX Design & Platform Delivery',
+          projectType: 'Automotive Export Web Platform',
+          seoTitle: 'My Supercar Motors — Portfolio | Synkron IS',
+          seoDescription:
+            'International vehicle export and automotive commerce platform engineered for My Supercar Motors by Synkron IS.',
+        },
+        fr: {
+          title: 'My Supercar Motors',
+          shortDesc:
+            'Plateforme internationale d’exportation de véhicules et supercars depuis le Japon et Dubaï vers la RDC et l’Afrique Centrale et de l’Est.',
+          overview:
+            'Un portail automobile complet conçu pour My Supercar Motors, permettant aux acheteurs de consulter des véhicules inspectés (SUV, berlines, pick-ups et modèles haut de gamme) avec devis CIF et suivi logistique transparent.',
+          objective:
+            'Offrir un catalogue fluide, des demandes de devis CIF / factures proforma rapides et un accompagnement clair jusqu’au dédouanement.',
+          challenge:
+            'Les acheteurs internationaux avaient besoin d’informations fiables sur l’inspection des véhicules, le fret maritime et l’acheminement vers Matadi, Dar es Salaam ou Mombasa.',
+          approach:
+            'Synkron IS a conçu une interface claire et rassurante combinant recherche rapide de véhicules, transparence documentaire et prise de contact immédiate.',
+          solution:
+            'Déploiement d’une plateforme web responsive intégrant catalogue détaillé, rapports d’inspection, garanties et demandes de cotation CIF.',
+          features: [
+            'Catalogue international de véhicules avec fiches techniques complètes',
+            'Parcours de demande de devis CIF et facture proforma',
+            'Mise en avant des inspections certifiées et garanties moteur/boîte',
+            'Accompagnement maritime vers les ports de RDC et d’Afrique de l’Est',
+          ],
+          results: [
+            'Traitement fluidifié des demandes d’importation depuis le Japon et Dubaï',
+            'Confiance client renforcée grâce à la clarté logistique et douanière',
+            'Expérience mobile rapide adaptée aux acheteurs en RDC et dans la région',
+          ],
+          role: 'Développement Web, Design UI/UX & Déploiement',
+          projectType: 'Plateforme Web d’Export Automobile',
+          seoTitle: 'My Supercar Motors — Portfolio | Synkron IS',
+          seoDescription:
+            'Plateforme internationale d’exportation automobile réalisée pour My Supercar Motors par Synkron IS.',
+        },
+      },
+    },
   ]);
 
   await db.insert(products).values([
     {
-      slug: 'synkron-pulse',
+      slug: 'moz-market',
       category: 'Business Software',
-      logoText: 'SP',
-      coverImage: IMG_PRODUCT,
-      screenshots: [IMG_PRODUCT, IMG_ERP, IMG_STUDIO],
-      status: 'Available',
-      externalUrl: 'https://pulse.synkronis.com',
+      logoText: 'MM',
+      coverImage: IMG_MOZ_MARKET,
+      screenshots: [IMG_MOZ_MARKET, IMG_ERP],
+      status: 'Under Construction',
+      externalUrl: '',
       docsUrl: '',
       featured: true,
       publishedEn: true,
       publishedFr: true,
       translations: {
         en: {
-          title: 'Synkron Pulse',
-          tagline: 'Modular client operations, project milestones, and service delivery hub.',
+          title: 'Moz | MARKET',
+          tagline: 'Supermarket management platform — Under Construction',
           shortDesc:
-            'A unified digital workspace developed by Synkron IS for service agencies and growing B2B teams to manage client portals, deliverables, and approvals.',
+            'A supermarket management platform engineered by Synkron IS for multi-register POS checkout, inventory and aisle tracking, supplier orders, and real-time margin control.',
           overview:
-            'Synkron Pulse bridges the gap between internal project execution and transparent client communication—eliminating scattered emails and status meetings.',
+            'Moz | MARKET is built to unify supermarket retail operations—connecting front-counter point-of-sale speed with accurate back-office stock, expiry, and supplier reconciliation.',
           problem:
-            'Service organizations waste hours every week updating spreadsheets, resending files, and chasing sign-offs across disconnected chat tools.',
+            'Supermarkets frequently suffer from inventory shrinkage, slow checkout queues, manual stock counts, and blind spots between warehouse shelves and daily cash totals.',
           solution:
-            'Synkron Pulse centralizes milestones, deliverable approvals, shared files, and support tickets inside a branded client workspace.',
+            'Moz | MARKET provides barcode-first POS billing, automated stock deduction per sale, low-stock and expiry alerts, and consolidated daily closing reports.',
           features: [
             {
-              title: 'Client Milestone Portals',
-              description:
-                'Give each client a clean, authenticated view of active phases, pending approvals, and deliverables.',
+              title: 'Fast Multi-Cashier POS',
+              description: 'Barcode scanning, split payments, and cashier shift reconciliation.',
             },
             {
-              title: 'Structured Sign-Off Workflows',
-              description:
-                'Record timestamped client approvals on specifications, designs, and releases.',
+              title: 'Real-Time Stock & Expiry Control',
+              description: 'Track batches, shelf quantities, and perishable alerts before losses occur.',
             },
             {
-              title: 'Bilingual Interface Ready',
-              description:
-                'Seamless English and French workspace labels for international client engagements.',
-            },
-            {
-              title: 'Integrated Request Desk',
-              description:
-                'Route post-launch support requests directly to assigned engineers with priority tracking.',
+              title: 'Supplier & Margin Analytics',
+              description: 'Manage purchase orders, vendor invoices, and real-time store profitability.',
             },
           ],
           targetAudience: [
-            'Software & creative agencies',
-            'Consulting & engineering practices',
-            'Managed IT service providers',
-            'Multi-client B2B operations teams',
+            'Supermarkets and hypermarkets',
+            'Neighborhood convenience stores',
+            'Multi-branch retail chains',
           ],
           howItWorks: [
             {
-              step: '01. Configure Workspace',
-              detail: 'Set your brand identity, team roles, and default project templates.',
+              step: '01. Catalog & Pricing Setup',
+              detail: 'Import products, barcodes, tax rules, and supplier cost tiers.',
             },
             {
-              step: '02. Invite Clients',
-              detail: 'Grant scoped access to dedicated portals without exposing internal notes.',
+              step: '02. Point-of-Sale & Stock Sync',
+              detail: 'Every scan updates aisle stock and cashier totals automatically.',
             },
             {
-              step: '03. Deliver & Track',
-              detail: 'Publish milestones, collect formal approvals, and archive project records.',
+              step: '03. Daily Reporting & Restock',
+              detail: 'Review revenue, shrinkage, and automated reorder suggestions.',
             },
           ],
-          pricingSummary: 'Available as a managed deployment or dedicated enterprise license. Contact our team for tailored organization sizing.',
+          pricingSummary: 'Under Construction — Early pilot partner reservations open.',
           faqs: [
             {
-              question: 'Can Synkron Pulse be hosted on our own infrastructure?',
+              question: 'When will Moz | MARKET be available?',
               answer:
-                'Yes. Dedicated enterprise licenses support private cloud or on-premise containerized deployment.',
+                'Moz | MARKET is currently under construction with pilot onboarding planned soon.',
             },
           ],
-          seoTitle: 'Synkron Pulse — Digital Products | Synkron IS',
+          seoTitle: 'Moz | MARKET — Digital Products | Synkron IS',
           seoDescription:
-            'Synkron Pulse modular client portal and operations suite developed by Synkron Informatics Services.',
+            'Moz | MARKET supermarket management platform under construction by Synkron Informatics Services.',
         },
         fr: {
-          title: 'Synkron Pulse',
-          tagline: 'Espace modulaire de suivi client, jalons projets et livrables.',
+          title: 'Moz | MARKET',
+          tagline: 'Une plateforme de gestion des supermarchés : Under Construction',
           shortDesc:
-            'Une plateforme développée par Synkron IS permettant aux équipes B2B et prestataires de structurer portails clients, validations et suivi de service.',
+            'Plateforme complète conçue par Synkron IS pour piloter les supermarchés : caisse POS rapide, suivi des stocks et rayons, commandes fournisseurs et bilan financier quotidien.',
           overview:
-            'Synkron Pulse relie l’exécution interne et la relation client dans un espace clair, supprimant les échanges dispersés et les relances manuelles.',
+            'Moz | MARKET centralise toutes les opérations d’un supermarché, de l’encaissement rapide en caisse jusqu’au contrôle précis des stocks, des dates de péremption et des marges.',
           problem:
-            'Les équipes de service perdent un temps précieux à ressaisir des bilans, renvoyer des documents et retrouver des validations par e-mail.',
+            'Les supermarchés subissent souvent des écarts de stock, des files d’attente en caisse, des inventaires longs et un manque de visibilité sur les produits proches de l’expiration.',
           solution:
-            'Synkron Pulse réunit jalons, validation des livrables, partage documentaire et tickets de support dans un portail sécurisé.',
+            'Moz | MARKET intègre une caisse par code-barres fluide, une déduction automatique des stocks, des alertes de rupture ou péremption et des clôtures de caisse contrôlées.',
           features: [
             {
-              title: 'Portails Clients Dédiés',
-              description:
-                'Offrez à chaque client une vue claire des étapes en cours et des livrables validés.',
+              title: 'Caisse POS Multi-Postes',
+              description: 'Encaissement rapide par code-barres, remises encadrées et suivi par caissier.',
             },
             {
-              title: 'Circuits de Validation Traçables',
-              description:
-                'Enregistrez l’accord formel du client sur les cahiers des charges et livraisons.',
+              title: 'Gestion des Stocks & Péremptions',
+              description: 'Suivi en temps réel des rayons, lots et alertes avant rupture ou perte.',
             },
             {
-              title: 'Interface Bilingue Native',
-              description:
-                'Bascule instantanée anglais et français pour les projets internationaux.',
-            },
-            {
-              title: 'Guichet de Support Intégré',
-              description:
-                'Suivez les demandes post-livraison avec affectation par membre d’équipe.',
+              title: 'Fournisseurs & Rentabilité',
+              description: 'Bons de commande, réceptions marchandises et calcul automatique des marges.',
             },
           ],
           targetAudience: [
-            'Agences et studios numériques',
-            'Cabinets de conseil et d’ingénierie',
-            'Prestataires de services IT',
-            'Équipes opérations B2B',
+            'Supermarchés et supérettes',
+            'Alimentations générales et libres-services',
+            'Chaînes de distribution multi-magasins',
           ],
           howItWorks: [
             {
-              step: '01. Configuration',
-              detail: 'Personnalisez votre espace, vos rôles internes et modèles de projets.',
+              step: '01. Import du Catalogue',
+              detail: 'Enregistrez vos articles, codes-barres, prix et fournisseurs.',
             },
             {
-              step: '02. Accès Client',
-              detail: 'Invitez vos clients sur leur espace dédié sans exposer vos notes internes.',
+              step: '02. Vente & Déstockage',
+              detail: 'Chaque passage en caisse met instantanément les stocks à jour.',
             },
             {
-              step: '03. Livraison & Suivi',
-              detail: 'Publiez les jalons, collectez les validations et conservez l’historique.',
+              step: '03. Clôture & Réapprovisionnement',
+              detail: 'Consultez les recettes du jour et générez les commandes fournisseurs.',
             },
           ],
-          pricingSummary: 'Disponible en déploiement managé ou licence entreprise dédiée. Contactez-nous pour un dimensionnement adapté.',
+          pricingSummary: 'Under Construction — Pré-inscriptions pilotes ouvertes sur demande.',
           faqs: [
             {
-              question: 'Synkron Pulse peut-il être hébergé sur notre propre infrastructure ?',
+              question: 'Quand Moz | MARKET sera-t-il disponible ?',
               answer:
-                'Oui, nos licences entreprise permettent un déploiement dédié sur votre cloud ou sur site.',
+                'Moz | MARKET est actuellement en cours de développement (Under Construction). Contactez-nous pour rejoindre les premiers tests.',
             },
           ],
-          seoTitle: 'Synkron Pulse — Produits Numériques | Synkron IS',
+          seoTitle: 'Moz | MARKET — Produits Numériques | Synkron IS',
           seoDescription:
-            'Synkron Pulse, solution de portail client et gestion de livrables développée par Synkron IS.',
+            'Moz | MARKET, plateforme de gestion des supermarchés développée par Synkron IS.',
         },
       },
     },
     {
-      slug: 'synkron-ledger',
-      category: 'Management Systems',
-      logoText: 'SL',
-      coverImage: IMG_ERP,
-      screenshots: [IMG_ERP, IMG_PRODUCT],
-      status: 'Beta',
-      externalUrl: 'https://ledger.synkronis.com',
-      docsUrl: '',
-      featured: true,
-      publishedEn: true,
-      publishedFr: true,
-      translations: {
-        en: {
-          title: 'Synkron Ledger',
-          tagline: 'Precision invoicing, multi-currency expense tracking, and financial clarity.',
-          shortDesc:
-            'Lightweight financial operations system engineered for SMEs needing clean billing, recurring schedules, and audit-ready exports.',
-          overview:
-            'Built to remove accounting spreadsheet fragility, Synkron Ledger provides structured invoice lifecycles, payment status reconciliation, and clean reporting.',
-          problem:
-            'Growing businesses often outgrow basic invoice templates long before full enterprise ERP suites make economic sense.',
-          solution:
-            'Synkron Ledger delivers fast quote-to-invoice conversion, recurring retainer billing, expense categorization, and tax-ready ledger exports.',
-          features: [
-            {
-              title: 'Quote-to-Invoice Flow',
-              description: 'Convert approved proposals into numbered invoices in a single action.',
-            },
-            {
-              title: 'Recurring Billing Rules',
-              description: 'Automate monthly maintenance and subscription schedules cleanly.',
-            },
-            {
-              title: 'Audit-Ready Exports',
-              description: 'Generate structured CSV and PDF ledgers aligned with accounting workflows.',
-            },
-          ],
-          targetAudience: [
-            'Small and mid-sized enterprises',
-            'Independent consulting firms',
-            'Multi-service commercial teams',
-          ],
-          howItWorks: [
-            {
-              step: '01. Set Fiscal Profile',
-              detail: 'Configure tax rules, currencies, and invoice numbering sequences.',
-            },
-            {
-              step: '02. Issue & Reconcile',
-              detail: 'Send branded documents and track settlement status effortlessly.',
-            },
-            {
-              step: '03. Export & Close',
-              detail: 'Share clean monthly summaries directly with your accountant.',
-            },
-          ],
-          pricingSummary: 'Currently in controlled Beta with partner organizations. Early access requests open.',
-          faqs: [
-            {
-              question: 'Does Synkron Ledger support bilingual invoices?',
-              answer:
-                'Yes, documents can be generated in English or French per client profile.',
-            },
-          ],
-          seoTitle: 'Synkron Ledger — Digital Products | Synkron IS',
-          seoDescription:
-            'Invoicing and financial management system developed by Synkron Informatics Services.',
-        },
-        fr: {
-          title: 'Synkron Ledger',
-          tagline: 'Facturation rigoureuse, suivi des dépenses et visibilité financière.',
-          shortDesc:
-            'Système de gestion commerciale et financière conçu pour les PME recherchant clarté, récurrence et exports comptables propres.',
-          overview:
-            'Pensé pour remplacer les facturiers manuels, Synkron Ledger structure devis, factures, relances et journaux de trésorerie.',
-          problem:
-            'Les entreprises en croissance dépassent vite les modèles bureautiques sans pour autant nécessiter un ERP lourd et complexe.',
-          solution:
-            'Conversion instantanée des devis en factures, gestion des abonnements récurrents et exports structurés pour votre expert-comptable.',
-          features: [
-            {
-              title: 'Devis vers Facture',
-              description: 'Transformez un devis accepté en facture numérotée en un clic.',
-            },
-            {
-              title: 'Facturation Récurrente',
-              description: 'Automatisez le suivi des contrats mensuels et maintenances.',
-            },
-            {
-              title: 'Exports Comptables Propres',
-              description: 'Produisez des journaux CSV et PDF prêts pour le rapprochement.',
-            },
-          ],
-          targetAudience: [
-            'PME et entreprises en croissance',
-            'Cabinets de conseil et indépendants',
-            'Équipes commerciales de services',
-          ],
-          howItWorks: [
-            {
-              step: '01. Paramétrage Fiscal',
-              detail: 'Définissez devises, taxes et séries de numérotation.',
-            },
-            {
-              step: '02. Émission & Suivi',
-              detail: 'Envoyez vos documents et suivez les règlements en temps réel.',
-            },
-            {
-              step: '03. Clôture Mensuelle',
-              detail: 'Transmettez des synthèses fiables à votre comptabilité.',
-            },
-          ],
-          pricingSummary: 'Actuellement en phase Bêta auprès d’entreprises partenaires. Accès anticipé sur demande.',
-          faqs: [
-            {
-              question: 'Peut-on éditer des factures en anglais et en français ?',
-              answer:
-                'Oui, la langue du document s’adapte automatiquement au profil de chaque client.',
-            },
-          ],
-          seoTitle: 'Synkron Ledger — Produits Numériques | Synkron IS',
-          seoDescription:
-            'Système de facturation et gestion financière développé par Synkron IS.',
-        },
-      },
-    },
-    {
-      slug: 'flowgrid-api',
+      slug: 'moz-learn',
       category: 'Digital Platforms',
-      logoText: 'FG',
-      coverImage: IMG_HERO,
-      screenshots: [IMG_HERO, IMG_PRODUCT],
-      status: 'Available',
-      externalUrl: 'https://flowgrid.synkronis.com',
+      logoText: 'ML',
+      coverImage: IMG_MOZ_LEARN,
+      screenshots: [IMG_MOZ_LEARN, IMG_STUDIO],
+      status: 'Under Construction',
+      externalUrl: '',
       docsUrl: '',
       featured: true,
       publishedEn: true,
       publishedFr: true,
       translations: {
         en: {
-          title: 'FlowGrid Integration Hub',
-          tagline: 'Deterministic webhook routing and API synchronization engine.',
+          title: 'Moz | LEARN',
+          tagline: 'Online training & e-learning platform — Under Construction',
           shortDesc:
-            'An infrastructure product engineered by Synkron IS to monitor, transform, and deliver cross-system API events reliably.',
+            'An online training platform engineered by Synkron IS to host structured video courses, quizzes, learner progress tracking, and verifiable digital certificates.',
           overview:
-            'FlowGrid acts as a dependable backbone between your e-commerce, ERP, CRM, and notification services with full payload observability.',
+            'Moz | LEARN empowers academies, universities, and corporate trainers to deliver engaging online programs with clean progress tracking and certification workflows.',
           problem:
-            'Point-to-point webhooks fail silently when external APIs throttle or experience transient outages.',
+            'Educators and organizations often rely on fragmented file links and messaging groups that lack structured assessments, attendance tracking, and learner engagement.',
           solution:
-            'FlowGrid captures inbound events, validates schemas, retries failed deliveries with backoff, and logs every transition.',
+            'Moz | LEARN brings together modular course builders, interactive quizzes, instructor dashboards, and automated completion certificates in one unified learning space.',
           features: [
             {
-              title: 'Guaranteed Delivery Queues',
-              description: 'Automatic retry scheduling and dead-letter inspection.',
+              title: 'Structured Course Modules',
+              description: 'Organize lessons, video sessions, and downloadable resources cleanly.',
             },
             {
-              title: 'Schema Transformation',
-              description: 'Map and normalize JSON payloads between incompatible systems.',
+              title: 'Assessments & Progress Tracking',
+              description: 'Monitor learner completion rates, quiz scores, and cohort activity.',
             },
             {
-              title: 'Cryptographic Verification',
-              description: 'HMAC signature checking on every incoming and outgoing webhook.',
+              title: 'Verified Digital Certificates',
+              description: 'Issue branded completion certificates upon passing final evaluations.',
             },
           ],
           targetAudience: [
-            'Engineering teams integrating multiple SaaS tools',
-            'E-commerce and logistics operators',
-            'Fintech & payment operations teams',
+            'Training centers and academies',
+            'Universities and schools',
+            'Corporate L&D teams',
           ],
           howItWorks: [
             {
-              step: '01. Register Endpoints',
-              detail: 'Define source webhooks and target destination APIs.',
+              step: '01. Publish Curriculum',
+              detail: 'Create modules, upload lessons, and configure evaluation rules.',
             },
             {
-              step: '02. Configure Transforms',
-              detail: 'Apply field mapping and validation rules cleanly.',
+              step: '02. Enroll Learners',
+              detail: 'Invite cohorts and track attendance and progression in real time.',
             },
             {
-              step: '03. Monitor & Replay',
-              detail: 'Inspect delivery history and replay events anytime.',
+              step: '03. Evaluate & Certify',
+              detail: 'Deliver automated quizzes and issue verified completion certificates.',
             },
           ],
-          pricingSummary: 'Deployed as part of Synkron IS integration engagements or standalone license.',
+          pricingSummary: 'Under Construction — Early access inquiries open for institutions.',
           faqs: [
             {
-              question: 'Does FlowGrid store sensitive payloads permanently?',
+              question: 'Will Moz | LEARN support corporate and academic training?',
               answer:
-                'Retention windows and payload redaction rules are configurable per compliance policy.',
+                'Yes. Moz | LEARN is designed for both independent training academies and internal enterprise training.',
             },
           ],
-          seoTitle: 'FlowGrid Integration Hub — Digital Products | Synkron IS',
+          seoTitle: 'Moz | LEARN — Digital Products | Synkron IS',
           seoDescription:
-            'Reliable API and webhook orchestration platform developed by Synkron IS.',
+            'Moz | LEARN online training platform under construction by Synkron Informatics Services.',
         },
         fr: {
-          title: 'FlowGrid Integration Hub',
-          tagline: 'Moteur fiable de routage de webhooks et de synchronisation d’API.',
+          title: 'Moz | LEARN',
+          tagline: 'Une plateforme des formations en ligne : Under Construction',
           shortDesc:
-            'Plateforme technique développée par Synkron IS pour fiabiliser, transformer et superviser les échanges entre systèmes.',
+            'Plateforme e-learning développée par Synkron IS pour diffuser des formations en ligne, suivre la progression des apprenants, organiser des quiz et délivrer des certificats.',
           overview:
-            'FlowGrid sert de colonne vertébrale entre vos outils e-commerce, ERP, CRM et passerelles de notification.',
+            'Moz | LEARN permet aux centres de formation, écoles et entreprises de structurer leurs programmes à distance avec un parcours pédagogique clair et motivant.',
           problem:
-            'Les connexions directes entre services échouent silencieusement lors des pics de charge ou micro-coupures.',
+            'Les formations diffusées via des liens épars ou messageries peinent à assurer le suivi des progrès, l’évaluation fiable et la remise de certificats reconnus.',
           solution:
-            'Capture sécurisée des événements, validation de schéma, reprises automatiques et journalisation complète.',
+            'Moz | LEARN réunit modules vidéo et documentaires, évaluations interactives, tableaux de bord formateurs et génération automatique d’attestations.',
           features: [
             {
-              title: 'Files d’Exécution Garanties',
-              description: 'Réémission automatique et gestion des événements en échec.',
+              title: 'Parcours & Modules Structurés',
+              description: 'Organisez chapitres vidéo, supports PDF et exercices progressifs.',
             },
             {
-              title: 'Transformation de Schémas',
-              description: 'Normalisation des données entre applications hétérogènes.',
+              title: 'Suivi & Évaluations en Ligne',
+              description: 'Visualisez la progression de chaque apprenant et ses résultats aux quiz.',
             },
             {
-              title: 'Vérification Cryptographique',
-              description: 'Contrôle des signatures HMAC sur chaque flux entrant et sortant.',
+              title: 'Certificats Numériques',
+              description: 'Délivrez des attestations vérifiables dès la validation du parcours.',
             },
           ],
           targetAudience: [
-            'Équipes techniques connectant plusieurs outils',
-            'Opérateurs e-commerce et logistiques',
-            'Plateformes financières et métiers',
+            'Centres de formation professionnelle',
+            'Écoles, instituts et universités',
+            'Entreprises formant leurs équipes',
           ],
           howItWorks: [
             {
-              step: '01. Déclarer les Sources',
-              detail: 'Connectez vos webhooks entrants et API cibles.',
+              step: '01. Structurer les Cours',
+              detail: 'Créez vos modules, vidéos et questionnaires d’évaluation.',
             },
             {
-              step: '02. Définir les Règles',
-              detail: 'Configurez le mapping et la validation des champs.',
+              step: '02. Suivre les Apprenants',
+              detail: 'Inscrivez vos cohortes et suivez l’avancement en temps réel.',
             },
             {
-              step: '03. Superviser & Rejouer',
-              detail: 'Consultez l’historique et relancez un flux en un clic.',
+              step: '03. Certifier les Acquis',
+              detail: 'Validez les examens en ligne et remettez les certificats.',
             },
           ],
-          pricingSummary: 'Déployé dans le cadre de nos missions d’intégration ou sous licence dédiée.',
+          pricingSummary: 'Under Construction — Accès anticipé sur demande pour nos partenaires.',
           faqs: [
             {
-              question: 'La durée de conservation des journaux est-elle paramétrable ?',
+              question: 'Moz | LEARN est-il adapté aux centres de formation et entreprises ?',
               answer:
-                'Oui, les politiques de rétention et de masquage sont configurables selon vos exigences.',
+                'Oui. La plateforme est en cours de construction pour répondre aussi bien aux académies qu’aux formations internes en entreprise.',
             },
           ],
-          seoTitle: 'FlowGrid Integration Hub — Produits Numériques | Synkron IS',
+          seoTitle: 'Moz | LEARN — Produits Numériques | Synkron IS',
           seoDescription:
-            'Moteur d’orchestration d’API et de webhooks développé par Synkron IS.',
+            'Moz | LEARN, plateforme de formations en ligne développée par Synkron IS.',
         },
       },
     },
     {
-      slug: 'deskcraft-mobile',
-      category: 'Mobile Applications',
-      logoText: 'DC',
-      coverImage: IMG_MOBILE,
-      screenshots: [IMG_MOBILE, IMG_STUDIO],
-      status: 'Coming Soon',
-      externalUrl: 'https://deskcraft.synkronis.com',
+      slug: 'event-master',
+      category: 'Management Systems',
+      logoText: 'EM',
+      coverImage: IMG_EVENT_MASTER,
+      screenshots: [IMG_EVENT_MASTER, IMG_HERO],
+      status: 'Under Construction',
+      externalUrl: '',
       docsUrl: '',
-      featured: false,
+      featured: true,
       publishedEn: true,
       publishedFr: true,
       translations: {
         en: {
-          title: 'DeskCraft Field Companion',
-          tagline: 'Offline-first mobile checklists, site inspection reports, and team dispatch.',
+          title: 'Event Master',
+          tagline: 'Event management platform (conferences, weddings, anniversaries,…) — Under Construction',
           shortDesc:
-            'Mobile productivity tool designed for technicians, auditors, and field supervisors working across low-connectivity zones.',
+            'An all-in-one event management platform by Synkron IS for conferences, weddings, anniversaries, and galas—covering digital invitations, QR check-in, seating, and vendor planning.',
           overview:
-            'DeskCraft transforms paper inspection sheets into structured digital reports with annotated photos and automatic cloud synchronization.',
+            'Event Master simplifies every stage of organizing private and corporate events, from guest RSVP tracking and QR gate access to seating plans and budget coordination.',
           problem:
-            'Field teams lose hours retyping handwritten notes and attaching photos back at the office.',
+            'Event planners and hosts struggle with scattered spreadsheets, unconfirmed RSVPs, slow entrance verification, and manual coordination with service providers.',
           solution:
-            'Capture structured inspections directly on iOS or Android offline, then generate clean client-ready PDFs automatically.',
+            'Event Master centralizes guest lists, personalized digital invitations, instant QR code check-in at reception, table assignments, and vendor checklists.',
           features: [
             {
-              title: 'Offline Inspection Forms',
-              description: 'Complete complex checklists anywhere with local persistence.',
+              title: 'Digital Invitations & RSVP',
+              description: 'Send custom event passes and track confirmations in real time.',
             },
             {
-              title: 'Instant PDF Reporting',
-              description: 'Export clean branded reports the moment connectivity returns.',
+              title: 'QR Code Gate Check-In',
+              description: 'Verify guests smoothly at the entrance from any mobile device.',
+            },
+            {
+              title: 'Tables, Vendors & Budget',
+              description: 'Coordinate seating plans, schedules, and service providers seamlessly.',
             },
           ],
           targetAudience: [
-            'Field maintenance & engineering teams',
-            'Quality & safety inspectors',
-            'Site supervisors',
+            'Event agencies & wedding planners',
+            'Conference & seminar organizers',
+            'Private hosts for weddings & anniversaries',
           ],
           howItWorks: [
             {
-              step: '01. Assign Checklists',
-              detail: 'Dispatch inspection templates to field technicians.',
+              step: '01. Create Your Event',
+              detail: 'Configure event schedule, venue layout, and guest categories.',
             },
             {
-              step: '02. Capture Offline',
-              detail: 'Record findings, signatures, and photos seamlessly.',
+              step: '02. Invite & Organize',
+              detail: 'Send digital passes with unique QR codes and assign seating.',
+            },
+            {
+              step: '03. Welcome Guests Live',
+              detail: 'Scan passes at the door and monitor real-time attendance.',
             },
           ],
-          pricingSummary: 'Coming Soon — Request early pilot access with our engineering team.',
+          pricingSummary: 'Under Construction — Coming soon for planners and agencies.',
           faqs: [
             {
-              question: 'When will DeskCraft launch?',
+              question: 'What types of events can Event Master manage?',
               answer:
-                'Pilot deployments are scheduled with select partner organizations ahead of general availability.',
+                'Conferences, weddings, anniversaries, corporate galas, and private celebrations of any size.',
             },
           ],
-          seoTitle: 'DeskCraft Field Companion — Digital Products | Synkron IS',
+          seoTitle: 'Event Master — Digital Products | Synkron IS',
           seoDescription:
-            'Offline-first mobile inspection and dispatch application by Synkron IS.',
+            'Event Master event management platform under construction by Synkron Informatics Services.',
         },
         fr: {
-          title: 'DeskCraft Terrain',
-          tagline: 'Rapports d’intervention mobiles hors-ligne et fiches de contrôle terrain.',
+          title: 'Event Master',
+          tagline: 'Une plateforme de gestion des événements (conférence, mariage, anniversaire,…) : Under Construction',
           shortDesc:
-            'Application mobile conçue pour les techniciens, auditeurs et superviseurs intervenant sans couverture réseau permanente.',
+            'Solution complète conçue par Synkron IS pour organiser conférences, mariages, anniversaires et cérémonies : invitations numériques, contrôle QR code, plan de salle et prestataires.',
           overview:
-            'DeskCraft remplace les fiches papier par des rapports numériques structurés avec photos annotées et synchronisation automatique.',
+            'Event Master simplifie toute l’organisation d’événements professionnels ou privés : gestion des invités, confirmations RSVP, contrôle d’accès par QR code, placement et coordination des prestataires.',
           problem:
-            'Les équipes de terrain perdent un temps considérable à ressaisir leurs comptes rendus au retour au bureau.',
+            'Les organisateurs jonglent entre listes papier, confirmations incertaines, files d’attente à l’accueil et suivi manuel du budget ou des prestataires.',
           solution:
-            'Saisie fluide sur smartphone hors connexion et génération automatique de rapports PDF structurés.',
+            'Event Master centralise la liste d’invités, les billets et invitations numériques avec QR code unique, le placement par tables et le tableau de bord logistique.',
           features: [
             {
-              title: 'Formulaires Hors-Ligne',
-              description: 'Remplissez vos contrôles partout grâce au stockage local sécurisé.',
+              title: 'Invitations & Suivi RSVP',
+              description: 'Envoyez vos invitations personnalisées et suivez les confirmations en direct.',
             },
             {
-              title: 'Rapports PDF Instantanés',
-              description: 'Produisez des comptes rendus propres dès la synchronisation.',
+              title: 'Contrôle d’Accès QR Code',
+              description: 'Validez les entrées rapidement à l’accueil depuis un smartphone.',
+            },
+            {
+              title: 'Plan de Salle & Prestataires',
+              description: 'Organisez tables, programme de la journée et suivi des dépenses.',
             },
           ],
           targetAudience: [
-            'Équipes techniques et maintenance',
-            'Inspecteurs qualité et sécurité',
-            'Chefs de chantier et superviseurs',
+            'Agences événementielles et wedding planners',
+            'Organisateurs de conférences et séminaires',
+            'Particuliers (mariages, anniversaires, galas)',
           ],
           howItWorks: [
             {
-              step: '01. Planifier',
-              detail: 'Affectez les modèles de contrôle aux intervenants.',
+              step: '01. Paramétrer l’Événement',
+              detail: 'Définissez le programme, les zones et les catégories d’invités.',
             },
             {
-              step: '02. Intervenir',
-              detail: 'Collectez constats, signatures et photos sur le terrain.',
+              step: '02. Inviter & Placer',
+              detail: 'Distribuez les pass QR numériques et préparez le plan de table.',
+            },
+            {
+              step: '03. Accueillir en Direct',
+              detail: 'Scannez les billets à l’entrée et suivez la présence en temps réel.',
             },
           ],
-          pricingSummary: 'Bientôt disponible — Demandez à rejoindre le programme pilote.',
+          pricingSummary: 'Under Construction — Bientôt disponible pour organisateurs et particuliers.',
           faqs: [
             {
-              question: 'Quand DeskCraft sera-t-il disponible ?',
+              question: 'Quels types d’événements Event Master permet-il de gérer ?',
               answer:
-                'Les premiers déploiements pilotes sont ouverts sur demande auprès de notre équipe.',
+                'Conférences, mariages, anniversaires, dîners de gala et tout événement nécessitant un accueil fluide et structuré.',
             },
           ],
-          seoTitle: 'DeskCraft Terrain — Produits Numériques | Synkron IS',
+          seoTitle: 'Event Master — Produits Numériques | Synkron IS',
           seoDescription:
-            'Application mobile d’inspection terrain hors-ligne par Synkron IS.',
+            'Event Master, plateforme de gestion des événements développée par Synkron IS.',
+        },
+      },
+    },
+    {
+      slug: 'pharma-gest',
+      category: 'Business Software',
+      logoText: 'PG',
+      coverImage: IMG_PHARMA_GEST,
+      screenshots: [IMG_PHARMA_GEST, IMG_MOBILE],
+      status: 'Under Construction',
+      externalUrl: '',
+      docsUrl: '',
+      featured: true,
+      publishedEn: true,
+      publishedFr: true,
+      translations: {
+        en: {
+          title: 'Pharma Gest',
+          tagline: 'Pharmacy management platform — Under Construction',
+          shortDesc:
+            'A specialized pharmacy management platform engineered by Synkron IS for batch and expiry tracking, counter dispensing, prescription records, and automated supplier restocking.',
+          overview:
+            'Pharma Gest gives pharmacies accurate control over medication batches, expiration dates, daily sales, and supplier replenishment with clarity and compliance.',
+          problem:
+            'Pharmacies risk costly losses and compliance gaps when batch numbers, expiry dates, and fast-moving stock thresholds are tracked manually.',
+          solution:
+            'Pharma Gest streamlines counter billing, FEFO (First Expired, First Out) batch tracking, low-stock replenishment alerts, and daily pharmacy cash audits.',
+          features: [
+            {
+              title: 'Batch & Expiry Alerting',
+              description: 'Monitor medication lots and get early alerts before expiration.',
+            },
+            {
+              title: 'Counter Billing & Prescriptions',
+              description: 'Fast dispensing workflow with receipt generation and history logs.',
+            },
+            {
+              title: 'Restocking & Supplier Control',
+              description: 'Track wholesale orders, deliveries, and real-time stock valuation.',
+            },
+          ],
+          targetAudience: [
+            'Retail pharmacies and dispensaries',
+            'Pharmacy networks and groups',
+            'Clinic-integrated pharmaceutical desks',
+          ],
+          howItWorks: [
+            {
+              step: '01. Inventory & Lot Entry',
+              detail: 'Record medicines with batch numbers, unit pricing, and expiry dates.',
+            },
+            {
+              step: '02. Dispense & Track',
+              detail: 'Bill patients quickly while deducting the earliest expiring batch.',
+            },
+            {
+              step: '03. Audit & Replenish',
+              detail: 'Monitor daily revenue and reorder critical medications on time.',
+            },
+          ],
+          pricingSummary: 'Under Construction — Early pharmacy pilot reservations open.',
+          faqs: [
+            {
+              question: 'Does Pharma Gest track medication expiration dates?',
+              answer:
+                'Yes. Lot numbers and expiration dates are tracked centrally with proactive warnings.',
+            },
+          ],
+          seoTitle: 'Pharma Gest — Digital Products | Synkron IS',
+          seoDescription:
+            'Pharma Gest pharmacy management platform under construction by Synkron Informatics Services.',
+        },
+        fr: {
+          title: 'Pharma Gest',
+          tagline: 'Une plateforme de gestion des pharmacies : Under Construction',
+          shortDesc:
+            'Plateforme spécialisée développée par Synkron IS pour la gestion des pharmacies : suivi des lots et péremptions, vente au comptoir, ordonnances et réapprovisionnement.',
+          overview:
+            'Pharma Gest accompagne les officines dans la maîtrise rigoureuse des stocks de médicaments, des dates d’expiration, des ventes au comptoir et des commandes fournisseurs.',
+          problem:
+            'Les pharmacies s’exposent à des pertes financières et ruptures critiques lorsque les numéros de lots, dates de péremption et seuils d’alerte sont suivis manuellement.',
+          solution:
+            'Pharma Gest automatise le suivi par lots (FEFO), les alertes d’expiration anticipées, la facturation rapide au comptoir et les inventaires contrôlés.',
+          features: [
+            {
+              title: 'Suivi des Lots & Péremptions',
+              description: 'Contrôle précis des dates d’expiration avec alertes préventives.',
+            },
+            {
+              title: 'Vente au Comptoir & Ordonnances',
+              description: 'Délivrance rapide, reçus clairs et historique sécurisé par poste.',
+            },
+            {
+              title: 'Réapprovisionnement Intelligent',
+              description: 'Alertes de stock minimal et suivi des commandes auprès des grossistes.',
+            },
+          ],
+          targetAudience: [
+            'Pharmacies d’officine indépendantes',
+            'Réseaux et groupements de pharmacies',
+            'Dépôts pharmaceutiques de cliniques',
+          ],
+          howItWorks: [
+            {
+              step: '01. Référencement des Lots',
+              detail: 'Enregistrez spécialités, numéros de lots et dates de péremption.',
+            },
+            {
+              step: '02. Délivrance au Comptoir',
+              detail: 'Facturez rapidement tout en déstockant les lots prioritaires.',
+            },
+            {
+              step: '03. Contrôle & Commandes',
+              detail: 'Suivez les recettes journalières et anticipez les réapprovisionnements.',
+            },
+          ],
+          pricingSummary: 'Under Construction — Programme pilote bientôt ouvert aux officines.',
+          faqs: [
+            {
+              question: 'Pharma Gest gère-t-il les dates de péremption par lot ?',
+              answer:
+                'Oui, chaque entrée en stock intègre le lot et la date d’expiration avec alertes automatiques avant échéance.',
+            },
+          ],
+          seoTitle: 'Pharma Gest — Produits Numériques | Synkron IS',
+          seoDescription:
+            'Pharma Gest, plateforme de gestion des pharmacies développée par Synkron IS.',
         },
       },
     },
@@ -2149,6 +2592,60 @@ async function runSeed(): Promise<void> {
       altEn: 'Modern software engineering office with smoked glass partitions',
       altFr: 'Studio d’ingénierie logicielle moderne avec cloisons vitrées fumées',
     },
+    {
+      title: 'My Supercar Motors Showcase',
+      url: IMG_SUPERCAR,
+      folder: 'portfolio',
+      mimeType: 'image/jpeg',
+      sizeLabel: '460 KB',
+      altEn: 'Luxury sports coupe in modern architectural concrete pavilion',
+      altFr: 'Coupé sportif haut de gamme dans un pavillon architectural moderne',
+    },
+    {
+      title: 'Moz | MARKET Workstation',
+      url: IMG_MOZ_MARKET,
+      folder: 'products',
+      mimeType: 'image/jpeg',
+      sizeLabel: '418 KB',
+      altEn: 'Supermarket POS and inventory analytics workstation',
+      altFr: 'Poste de caisse et analytique de stock pour supermarché',
+    },
+    {
+      title: 'Moz | LEARN E-Learning Studio',
+      url: IMG_MOZ_LEARN,
+      folder: 'products',
+      mimeType: 'image/jpeg',
+      sizeLabel: '402 KB',
+      altEn: 'Executive desk with online learning platform laptop',
+      altFr: 'Bureau moderne présentant la plateforme de formation en ligne',
+    },
+    {
+      title: 'Event Master Conference Atrium',
+      url: IMG_EVENT_MASTER,
+      folder: 'products',
+      mimeType: 'image/jpeg',
+      sizeLabel: '445 KB',
+      altEn: 'Evening gala and conference check-in kiosk display',
+      altFr: 'Borne d’accueil numérique pour conférences et cérémonies',
+    },
+    {
+      title: 'Pharma Gest Clinical Dispensary',
+      url: IMG_PHARMA_GEST,
+      folder: 'products',
+      mimeType: 'image/jpeg',
+      sizeLabel: '432 KB',
+      altEn: 'Modern pharmacy dispensary inventory workstation',
+      altFr: 'Poste de gestion de pharmacie et suivi des lots',
+    },
+    {
+      title: 'Commercial Cinema & Photo Studio',
+      url: IMG_PHOTO_VIDEO,
+      folder: 'services',
+      mimeType: 'image/jpeg',
+      sizeLabel: '455 KB',
+      altEn: 'Commercial cinema camera rig and color grading monitors',
+      altFr: 'Caméra cinéma commerciale et moniteurs d’étalonnage en studio',
+    },
   ]);
 
   await db.insert(siteConfigs).values([
@@ -2157,9 +2654,10 @@ async function runSeed(): Promise<void> {
       data: {
         siteName: 'Synkron Informatics Services',
         shortBrand: 'SYNKRON IS',
-        contactEmail: 'contact@synkronis.com',
-        phone: '+237 6 90 00 00 00',
-        whatsappNumber: '237690000000',
+        contactEmail: 'johnbishik01@gmail.com',
+        phone: '0902067932',
+        address: 'Kinshasa',
+        whatsappNumber: '243902067932',
         whatsappEnabled: true,
         whatsappMessageEn:
           'Hello Synkron IS, I would like to know more about your services.',
@@ -2187,7 +2685,7 @@ async function runSeed(): Promise<void> {
       key: 'homepage',
       data: {
         hero: {
-          image: IMG_HERO,
+          image: '/assets/aistudio/CF2DB28F-4428-4022-835D-843D67BDFB8D_81500793.png',
           en: {
             title: 'We Build Digital Solutions That Move You Forward.',
             description:
@@ -2393,7 +2891,7 @@ async function runSeed(): Promise<void> {
           {id: 'whyUs', visible: true, order: 7},
           {id: 'process', visible: true, order: 8},
           {id: 'technologies', visible: true, order: 9},
-          {id: 'insights', visible: true, order: 10},
+          {id: 'reviews', visible: true, order: 10},
           {id: 'faq', visible: true, order: 11},
           {id: 'cta', visible: true, order: 12},
         ],
@@ -2423,12 +2921,12 @@ async function runSeed(): Promise<void> {
             en: {
               question: 'What is the difference between your Custom Services and Digital Products?',
               answer:
-                'Services are tailored engineering engagements built specifically for your organization. Digital Products (such as Synkron Pulse and FlowGrid) are ready-to-deploy platforms created and maintained by Synkron IS.',
+                'Services are tailored engineering engagements built specifically for your organization. Digital Products (such as Moz | MARKET, Moz | LEARN, Event Master, and Pharma Gest) are dedicated platforms created and maintained by Synkron IS.',
             },
             fr: {
               question: 'Quelle est la différence entre vos Services et vos Produits Numériques ?',
               answer:
-                'Les Services correspondent aux développements sur mesure réalisés pour votre entreprise. Les Produits Numériques (comme Synkron Pulse ou FlowGrid) sont des plateformes prêtes à l’emploi conçues par Synkron IS.',
+                'Les Services correspondent aux développements sur mesure réalisés pour votre entreprise. Les Produits Numériques (comme Moz | MARKET, Moz | LEARN, Event Master ou Pharma Gest) sont des plateformes dédiées conçues par Synkron IS.',
             },
           },
           {

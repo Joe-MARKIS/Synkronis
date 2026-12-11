@@ -1,5 +1,6 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
+import {FirebaseAuthService} from './core/services/firebase-auth';
 import {ParticleField} from './shared/components/particle-field/particle-field';
 
 @Component({
@@ -9,4 +10,8 @@ import {ParticleField} from './shared/components/particle-field/particle-field';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {}
+export class App {
+  constructor() {
+    inject(FirebaseAuthService);
+  }
+}

@@ -36,7 +36,7 @@ import {CmsStore} from '../../core/services/cms-store';
         <!-- Identity & Contact -->
         <section class="surface-card rounded-2xl p-6 space-y-5">
           <h2 class="font-display text-lg font-semibold text-white">Brand & Direct Contact</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <div class="space-y-1">
               <label for="set-siteName" class="block text-xs text-white/65">Site Name</label>
               <input id="set-siteName" type="text" [value]="s.siteName" (input)="s.siteName = readValue($event)" class="w-full px-3 py-2 rounded-lg bg-[#090A0F] border border-white/10 text-xs text-white" />
@@ -52,6 +52,10 @@ import {CmsStore} from '../../core/services/cms-store';
             <div class="space-y-1">
               <label for="set-phone" class="block text-xs text-white/65">Phone</label>
               <input id="set-phone" type="text" [value]="s.phone" (input)="s.phone = readValue($event)" class="w-full px-3 py-2 rounded-lg bg-[#090A0F] border border-white/10 text-xs text-white font-mono-nums" />
+            </div>
+            <div class="space-y-1">
+              <label for="set-address" class="block text-xs text-white/65">Address</label>
+              <input id="set-address" type="text" [value]="s.address || ''" (input)="s.address = readValue($event)" placeholder="Kinshasa" class="w-full px-3 py-2 rounded-lg bg-[#090A0F] border border-white/10 text-xs text-white" />
             </div>
           </div>
         </section>

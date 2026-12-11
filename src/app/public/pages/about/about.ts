@@ -5,23 +5,26 @@ import {CmsStore} from '../../../core/services/cms-store';
 import {I18nService} from '../../../core/services/i18n';
 import {Breadcrumbs} from '../../../shared/components/breadcrumbs/breadcrumbs';
 import {MediaImage} from '../../../shared/components/media-image/media-image';
+import {RevealDirective} from '../../../shared/directives/reveal.directive';
+import {SpotlightDirective} from '../../../shared/directives/spotlight.directive';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-about-page',
-  imports: [RouterLink, MatIconModule, Breadcrumbs, MediaImage],
+  imports: [RouterLink, MatIconModule, Breadcrumbs, MediaImage, RevealDirective, SpotlightDirective],
   template: `
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 space-y-20">
-      <header class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+    <section class="relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 space-y-20">
+      <div class="pointer-events-none absolute -top-24 -left-16 w-96 h-96 rounded-full bg-[#A879FF]/12 blur-[130px]"></div>
+      <header class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch animate-hero-rise">
         <div class="lg:col-span-6 flex flex-col justify-center space-y-5">
           <app-breadcrumbs [items]="[{label: i18n.dict().nav.about}]" />
           <p class="text-xs font-medium tracking-wide text-[#A879FF]">
             {{ i18n.dict().about.eyebrow }}
           </p>
-          <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-white headline-balance">
+          <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight headline-balance text-gradient-brand">
             {{ i18n.dict().about.heading }}
           </h1>
-          <p class="text-base sm:text-lg text-white/65 leading-relaxed">
+          <p class="text-base sm:text-lg text-white/70 leading-relaxed">
             {{ i18n.dict().about.subtitle }}
           </p>
         </div>
@@ -35,7 +38,7 @@ import {MediaImage} from '../../../shared/components/media-image/media-image';
         </div>
       </header>
 
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-12 border-t border-white/[0.08]">
+      <section appReveal class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-12 border-t border-white/[0.08]">
         <div class="lg:col-span-4">
           <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white">
             {{ i18n.dict().about.storyHeading }}
@@ -49,54 +52,20 @@ import {MediaImage} from '../../../shared/components/media-image/media-image';
 
       @if (store.homepage()?.whyUs?.[i18n.lang()]?.items; as items) {
         <section class="space-y-8 pt-12 border-t border-white/[0.08]">
-          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white">
+          <h2 appReveal class="font-display text-2xl sm:text-3xl font-semibold text-white">
             {{ i18n.dict().about.principlesHeading }}
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @for (item of items; track item.title; let i = $index) {
-              <div class="surface-card rounded-2xl p-6 space-y-3">
+              <div
+                appReveal
+                [revealDelay]="i * 70"
+                appSpotlight
+                class="surface-card rounded-2xl p-6 space-y-3 hover:border-white/25"
+              >
                 <span class="font-mono-nums text-xs text-[#5C9DFF]">0{{ i + 1 }}</span>
                 <h3 class="font-display text-lg font-semibold text-white">{{ item.title }}</h3>
                 <p class="text-sm text-white/65 leading-relaxed">{{ item.description }}</p>
-              </div>
-            }
-          </div>
-        </section>
-      }
-
-      @if (store.team().length > 0) {
-        <section class="space-y-8 pt-12 border-t border-white/[0.08]">
-          <div class="space-y-2">
-            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white">
-              {{ i18n.dict().about.teamHeading }}
-            </h2>
-            <p class="text-sm text-white/60">{{ i18n.dict().about.teamSub }}</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            @for (member of store.team(); track member.id) {
-              <div class="surface-card rounded-2xl p-6 space-y-4">
-                <div class="flex items-center gap-4">
-                  @if (member.photoUrl) {
-                    <div class="w-14 h-14 rounded-xl overflow-hidden shrink-0">
-                      <app-media-image [src]="member.photoUrl" [alt]="member.name" />
-                    </div>
-                  } @else {
-                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#A879FF]/25 to-[#5C9DFF]/25 border border-white/10 flex items-center justify-center font-display font-semibold text-lg text-white shrink-0">
-                      {{ member.name.charAt(0) }}
-                    </div>
-                  }
-                  <div class="min-w-0">
-                    <h3 class="font-display text-base font-semibold text-white truncate">
-                      {{ member.name }}
-                    </h3>
-                    <p class="text-xs text-[#A879FF] truncate">
-                      {{ member.translations[i18n.lang()].role }}
-                    </p>
-                  </div>
-                </div>
-                <p class="text-sm text-white/65 leading-relaxed">
-                  {{ member.translations[i18n.lang()].bio }}
-                </p>
               </div>
             }
           </div>

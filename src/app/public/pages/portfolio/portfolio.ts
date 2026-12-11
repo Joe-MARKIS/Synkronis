@@ -5,6 +5,8 @@ import {CmsStore} from '../../../core/services/cms-store';
 import {I18nService} from '../../../core/services/i18n';
 import {Breadcrumbs} from '../../../shared/components/breadcrumbs/breadcrumbs';
 import {MediaImage} from '../../../shared/components/media-image/media-image';
+import {RevealDirective} from '../../../shared/directives/reveal.directive';
+import {SpotlightDirective} from '../../../shared/directives/spotlight.directive';
 
 const CATEGORIES = [
   'All',
@@ -19,18 +21,19 @@ const CATEGORIES = [
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-portfolio-page',
-  imports: [RouterLink, MatIconModule, Breadcrumbs, MediaImage],
+  imports: [RouterLink, MatIconModule, Breadcrumbs, MediaImage, RevealDirective, SpotlightDirective],
   template: `
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 space-y-16">
-      <div class="max-w-3xl space-y-4">
+    <section class="relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 space-y-16">
+      <div class="pointer-events-none absolute -top-24 left-0 w-96 h-96 rounded-full bg-[#5C9DFF]/10 blur-[130px]"></div>
+      <div class="relative max-w-3xl space-y-4 animate-hero-rise">
         <app-breadcrumbs [items]="[{label: i18n.dict().nav.portfolio}]" />
         <p class="text-xs font-medium tracking-wide text-[#5C9DFF]">
           {{ i18n.dict().portfolio.eyebrow }}
         </p>
-        <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-white headline-balance">
+        <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight headline-balance text-gradient-brand">
           {{ i18n.dict().portfolio.heading }}
         </h1>
-        <p class="text-base sm:text-lg text-white/65 leading-relaxed">
+        <p class="text-base sm:text-lg text-white/70 leading-relaxed">
           {{ i18n.dict().portfolio.subtitle }}
         </p>
       </div>
@@ -40,17 +43,22 @@ const CATEGORIES = [
         <div class="space-y-6">
           <h2 class="font-display text-2xl font-semibold text-white">
             {{ i18n.dict().portfolio.featuredHeading }}
+            <span class="font-mono-nums text-base text-[#5C9DFF]/80 ml-1.5">({{ featured().length }})</span>
           </h2>
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            @for (proj of featured(); track proj.id) {
+            @for (proj of featured(); track proj.id; let idx = $index) {
               <article
-                class="group surface-card-elevated rounded-2xl overflow-hidden flex flex-col hover:border-[#5C9DFF]/45 transition-all duration-150"
+                appReveal
+                [revealDelay]="(idx % 3) * 70"
+                appSpotlight
+                spotlightColor="rgba(92, 157, 255, 0.16)"
+                class="group surface-card-elevated rounded-2xl overflow-hidden flex flex-col hover:border-[#5C9DFF]/45"
               >
                 <div class="aspect-[4/3] overflow-hidden">
                   <app-media-image
                     [src]="proj.coverImage"
                     [alt]="proj.translations[i18n.lang()].title"
-                    imgClass="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    imgClass="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                   />
                 </div>
                 <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
@@ -59,10 +67,10 @@ const CATEGORIES = [
                       {{ proj.category }} · <span class="font-mono-nums">{{ proj.period }}</span>
                     </p>
                     <h3 class="font-display text-xl font-semibold text-white group-hover:text-[#5C9DFF] transition-colors">
-                      {{ proj.translations[i18n.lang()].title }}
+                      {{ proj.translations[i18n.lang()].title || proj.translations[i18n.lang() === 'fr' ? 'en' : 'fr'].title }}
                     </h3>
                     <p class="text-sm text-white/65 leading-relaxed">
-                      {{ proj.translations[i18n.lang()].shortDesc }}
+                      {{ proj.translations[i18n.lang()].shortDesc || proj.translations[i18n.lang() === 'fr' ? 'en' : 'fr'].shortDesc }}
                     </p>
                     <p class="text-xs font-mono-nums text-white/45 pt-1">
                       {{ proj.technologies.slice(0, 4).join(' · ') }}
@@ -107,6 +115,7 @@ const CATEGORIES = [
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
           <h2 class="font-display text-2xl font-semibold text-white">
             {{ i18n.dict().portfolio.allHeading }}
+            <span class="font-mono-nums text-base text-[#A879FF]/80 ml-1.5">({{ filtered().length }})</span>
           </h2>
           <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-white/[0.04] border border-white/[0.08]">
             @for (cat of categories; track cat) {
@@ -130,14 +139,19 @@ const CATEGORIES = [
           </p>
         } @else {
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            @for (proj of filtered(); track proj.id) {
+            @for (proj of filtered(); track proj.id; let idx = $index) {
               <article
-                class="group surface-card rounded-2xl overflow-hidden flex flex-col hover:border-white/25 transition-all duration-150"
+                appReveal
+                [revealDelay]="(idx % 3) * 65"
+                appSpotlight
+                spotlightColor="rgba(168, 121, 255, 0.14)"
+                class="group surface-card rounded-2xl overflow-hidden flex flex-col hover:border-white/25"
               >
                 <div class="aspect-[4/3] overflow-hidden">
                   <app-media-image
                     [src]="proj.coverImage"
                     [alt]="proj.translations[i18n.lang()].title"
+                    imgClass="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                   />
                 </div>
                 <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
@@ -146,10 +160,10 @@ const CATEGORIES = [
                       {{ proj.category }} · {{ proj.status }} · <span class="font-mono-nums">{{ proj.period }}</span>
                     </p>
                     <h3 class="font-display text-lg font-semibold text-white group-hover:text-[#5C9DFF] transition-colors">
-                      {{ proj.translations[i18n.lang()].title }}
+                      {{ proj.translations[i18n.lang()].title || proj.translations[i18n.lang() === 'fr' ? 'en' : 'fr'].title }}
                     </h3>
                     <p class="text-sm text-white/60 leading-relaxed">
-                      {{ proj.translations[i18n.lang()].shortDesc }}
+                      {{ proj.translations[i18n.lang()].shortDesc || proj.translations[i18n.lang() === 'fr' ? 'en' : 'fr'].shortDesc }}
                     </p>
                     <p class="text-xs font-mono-nums text-white/45 pt-1">
                       {{ proj.technologies.join(' · ') }}

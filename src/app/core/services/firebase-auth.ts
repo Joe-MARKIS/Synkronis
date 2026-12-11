@@ -1,7 +1,8 @@
 import {isPlatformBrowser} from '@angular/common';
 import {HttpClient} from '@angular/common/http';
 import {computed, inject, Injectable, PLATFORM_ID, signal} from '@angular/core';
-import {initializeApp, getApps, FirebaseApp} from 'firebase/app';
+import {initializeApp, getApp, getApps, FirebaseApp} from 'firebase/app';
+import {Analytics, getAnalytics, isSupported} from 'firebase/analytics';
 import {
   Auth,
   getAuth,
@@ -23,6 +24,7 @@ export class FirebaseAuthService {
 
   private app: FirebaseApp | null = null;
   private auth: Auth | null = null;
+  private analytics: Analytics | null = null;
   private provider: GoogleAuthProvider | null = null;
   private readonly customSessionActive = signal<boolean>(false);
 
@@ -47,9 +49,18 @@ export class FirebaseAuthService {
 
   private initFirebase(): void {
     try {
-      this.app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+      this.app = getApps().length ? getApp() : initializeApp(firebaseConfig);
       this.auth = getAuth(this.app);
       this.provider = new GoogleAuthProvider();
+      if (firebaseConfig.measurementId) {
+        void isSupported()
+          .then((supported) => {
+            if (supported && this.app && !this.analytics) {
+              this.analytics = getAnalytics(this.app);
+            }
+          })
+          .catch(() => undefined);
+      }
 
       onIdTokenChanged(this.auth, async (user) => {
         this.firebaseUser.set(user);
@@ -174,9 +185,14 @@ export class FirebaseAuthService {
     } catch (err: unknown) {
       const e = err as {code?: string; message?: string};
       if (e?.code === 'auth/popup-closed-by-user') {
-        this.authError.set('Sign-in was cancelled before completion.');
+        this.authError.set('Connexion annulée avant la fin.');
+      } else if (e?.code === 'auth/unauthorized-domain') {
+        const host = this.isBrowser ? window.location.hostname : '';
+        this.authError.set(
+          `Domaine non autorisé dans Firebase Console (${host}). Ajoutez-le dans Authentication > Settings > Authorized domains, ou utilisez l’identifiant administrateur.`,
+        );
       } else {
-        this.authError.set(e?.message || 'Unable to sign in with Google.');
+        this.authError.set(e?.message || 'Impossible de se connecter avec Google.');
       }
       return false;
     } finally {

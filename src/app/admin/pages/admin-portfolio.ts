@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, inject, OnInit, signal} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, inject, OnInit, signal} from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
 import {CmsProject, ProjectTranslation} from '../../core/models/cms.models';
 import {AdminApiService} from '../../core/services/admin-api';
@@ -41,6 +41,21 @@ function emptyProjectTranslation(): ProjectTranslation {
           <mat-icon class="!text-[16px]">add</mat-icon>
           <span>Add Project</span>
         </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4">
+        <div class="surface-card rounded-xl p-4 space-y-1">
+          <p class="text-xs text-white/50">Total Projects</p>
+          <p class="font-mono-nums text-xl font-semibold text-white">{{ items().length }}</p>
+        </div>
+        <div class="surface-card rounded-xl p-4 space-y-1">
+          <p class="text-xs text-white/50">Published</p>
+          <p class="font-mono-nums text-xl font-semibold text-[#5C9DFF]">{{ publishedCount() }}</p>
+        </div>
+        <div class="surface-card rounded-xl p-4 space-y-1">
+          <p class="text-xs text-white/50">Featured (Homepage)</p>
+          <p class="font-mono-nums text-xl font-semibold text-[#A879FF]">{{ featuredCount() }}</p>
+        </div>
       </div>
 
       @if (notice()) {
@@ -223,7 +238,7 @@ function emptyProjectTranslation(): ProjectTranslation {
             @for (proj of items(); track proj.id) {
               <tr class="hover:bg-white/[0.02]">
                 <td class="py-3 px-4">
-                  <div class="font-medium text-white">{{ proj.translations.en.title }}</div>
+                  <div class="font-medium text-white">{{ proj.translations.en.title || proj.translations.fr.title || proj.slug }}</div>
                   <div class="text-[11px] text-white/45">{{ proj.period }} · {{ proj.status }}</div>
                 </td>
                 <td class="py-3 px-4 text-white/65">{{ proj.category }}</td>
@@ -265,6 +280,13 @@ export class AdminPortfolioPage implements OnInit {
   readonly saving = signal(false);
   readonly notice = signal<string | null>(null);
 
+  readonly publishedCount = computed(
+    () => this.items().filter((p) => p.publishedEn || p.publishedFr).length,
+  );
+  readonly featuredCount = computed(
+    () => this.items().filter((p) => p.featured).length,
+  );
+
   async ngOnInit(): Promise<void> {
     await this.reload();
   }
@@ -289,7 +311,7 @@ export class AdminPortfolioPage implements OnInit {
       technologies: ['Angular', 'PostgreSQL'],
       period: '2026',
       status: 'Completed',
-      featured: false,
+      featured: true,
       publishedEn: true,
       publishedFr: true,
       translations: {en: emptyProjectTranslation(), fr: emptyProjectTranslation()},
@@ -307,17 +329,30 @@ export class AdminPortfolioPage implements OnInit {
   async duplicate(proj: CmsProject): Promise<void> {
     const copy = structuredClone(proj);
     copy.slug = `${proj.slug}-copy-${Date.now().toString().slice(-4)}`;
-    copy.translations.en.title = `${proj.translations.en.title} (Copy)`;
+    copy.translations.en.title = `${proj.translations.en.title || proj.translations.fr.title} (Copy)`;
     copy.publishedEn = false;
     copy.publishedFr = false;
     await this.api.createProject(copy);
     await this.reload();
+    await this.store.loadBootstrap(true);
     this.notice.set('Project duplicated as draft.');
   }
 
   async save(): Promise<void> {
     const item = this.editing();
     if (!item) return;
+    if (!item.translations.en.title && item.translations.fr.title) {
+      item.translations.en.title = item.translations.fr.title;
+    }
+    if (!item.translations.fr.title && item.translations.en.title) {
+      item.translations.fr.title = item.translations.en.title;
+    }
+    if (!item.translations.en.shortDesc && item.translations.fr.shortDesc) {
+      item.translations.en.shortDesc = item.translations.fr.shortDesc;
+    }
+    if (!item.translations.fr.shortDesc && item.translations.en.shortDesc) {
+      item.translations.fr.shortDesc = item.translations.en.shortDesc;
+    }
     this.saving.set(true);
     try {
       if (item.id > 0) {
@@ -337,7 +372,7 @@ export class AdminPortfolioPage implements OnInit {
 
   async remove(proj: CmsProject): Promise<void> {
     await this.api.deleteProject(proj.id);
-    this.notice.set(`Deleted project "${proj.translations.en.title}".`);
+    this.notice.set(`Deleted project "${proj.translations.en.title || proj.translations.fr.title || proj.slug}".`);
     await this.reload();
     await this.store.loadBootstrap(true);
   }

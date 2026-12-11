@@ -59,6 +59,23 @@ export interface UiDictionary {
     faqEyebrow: string;
     faqHeading: string;
     viewAllFaq: string;
+    reviewsEyebrow: string;
+    reviewsHeading: string;
+    reviewsSub: string;
+    reviewsVerifiedLabel: string;
+    leaveReviewBtn: string;
+    cancelReviewBtn: string;
+    reviewFormTitle: string;
+    reviewNameLabel: string;
+    reviewCompanyLabel: string;
+    reviewRoleLabel: string;
+    reviewProjectLabel: string;
+    reviewRatingLabel: string;
+    reviewQuoteLabel: string;
+    reviewQuotePlaceholder: string;
+    reviewSubmitBtn: string;
+    reviewSuccessTitle: string;
+    reviewSuccessBody: string;
   };
   services: {
     eyebrow: string;
@@ -142,8 +159,6 @@ export interface UiDictionary {
     storyP1: string;
     storyP2: string;
     principlesHeading: string;
-    teamHeading: string;
-    teamSub: string;
     ctaTitle: string;
     ctaButton: string;
   };
@@ -165,12 +180,24 @@ export interface UiDictionary {
     startSubtitle: string;
     nameLabel: string;
     emailLabel: string;
+    subjectLabel: string;
     phoneLabel: string;
     companyLabel: string;
     serviceLabel: string;
     budgetLabel: string;
     timelineLabel: string;
     messageLabel: string;
+    namePlaceholder: string;
+    emailPlaceholder: string;
+    subjectPlaceholder: string;
+    messagePlaceholder: string;
+    homeContactEyebrow: string;
+    homeContactHeading: string;
+    homeContactSubtitle: string;
+    homeContactSuccessTitle: string;
+    homeContactSuccessBody: string;
+    sendAnother: string;
+    submitError: string;
     submitContact: string;
     submitProject: string;
     submitting: string;
@@ -272,6 +299,23 @@ const EN_DICT: UiDictionary = {
     faqEyebrow: 'Questions',
     faqHeading: 'Frequently Asked.',
     viewAllFaq: 'View full FAQ',
+    reviewsEyebrow: 'Client Feedback',
+    reviewsHeading: 'What Our Clients Say.',
+    reviewsSub: 'Verified feedback from organizations and founders who build with Synkron IS.',
+    reviewsVerifiedLabel: 'verified client reviews',
+    leaveReviewBtn: 'Leave a Review',
+    cancelReviewBtn: 'Close Form',
+    reviewFormTitle: 'Share Your Experience with Synkron IS',
+    reviewNameLabel: 'Full Name',
+    reviewCompanyLabel: 'Company / Organization',
+    reviewRoleLabel: 'Job Title / Role',
+    reviewProjectLabel: 'Project or Service',
+    reviewRatingLabel: 'Rating',
+    reviewQuoteLabel: 'Your Review',
+    reviewQuotePlaceholder: 'Share how Synkron IS helped your team or project...',
+    reviewSubmitBtn: 'Submit Review',
+    reviewSuccessTitle: 'Review Published',
+    reviewSuccessBody: 'Thank you for your feedback! Your review has been saved and is now live.',
   },
   services: {
     eyebrow: 'Services',
@@ -362,8 +406,6 @@ const EN_DICT: UiDictionary = {
     storyP2:
       'Working across custom software development, web and mobile engineering, UI/UX systems, and original digital products, our team prioritizes lasting architectural integrity over short-lived trends.',
     principlesHeading: 'Operating Principles',
-    teamHeading: 'Leadership & Engineering',
-    teamSub: 'The architects, designers, and engineers shaping Synkron IS.',
     ctaTitle: 'Ready to build together?',
     ctaButton: 'Start a Project',
   },
@@ -388,12 +430,26 @@ const EN_DICT: UiDictionary = {
       'Provide key details about what you are building so our team can prepare a thoughtful technical response.',
     nameLabel: 'Full Name',
     emailLabel: 'Work Email',
+    subjectLabel: 'Subject',
     phoneLabel: 'Phone / WhatsApp (optional)',
     companyLabel: 'Company / Organization',
     serviceLabel: 'Service or Product of Interest',
     budgetLabel: 'Estimated Scope / Budget',
     timelineLabel: 'Target Timeline',
-    messageLabel: 'Project Details / Message',
+    messageLabel: 'Message',
+    namePlaceholder: 'Jean-Marc Kabongo',
+    emailPlaceholder: 'you@company.com',
+    subjectPlaceholder: 'Custom software, partnership, or quote request',
+    messagePlaceholder: 'Tell us about your project, goals, or question...',
+    homeContactEyebrow: 'Direct Contact',
+    homeContactHeading: 'Ready to Discuss Your Project?',
+    homeContactSubtitle:
+      'Send our engineering team a message directly. We respond promptly with clear next steps.',
+    homeContactSuccessTitle: 'Message Sent Successfully',
+    homeContactSuccessBody:
+      'Thank you for reaching out. Our team has received your inquiry and will reply shortly.',
+    sendAnother: 'Send Another Message',
+    submitError: 'Unable to send your message right now. Please try again.',
     submitContact: 'Send Message',
     submitProject: 'Submit Project Request',
     submitting: 'Submitting...',
@@ -499,6 +555,23 @@ const FR_DICT: UiDictionary = {
     faqEyebrow: 'Questions',
     faqHeading: 'Questions Fréquentes.',
     viewAllFaq: 'Consulter toute la FAQ',
+    reviewsEyebrow: 'Avis Clients',
+    reviewsHeading: 'Ce Que Disent Nos Clients.',
+    reviewsSub: 'Retours vérifiés d’entreprises et de dirigeants accompagnés par Synkron IS.',
+    reviewsVerifiedLabel: 'avis clients vérifiés',
+    leaveReviewBtn: 'Laisser un Avis',
+    cancelReviewBtn: 'Fermer',
+    reviewFormTitle: 'Partagez Votre Expérience avec Synkron IS',
+    reviewNameLabel: 'Nom Complet',
+    reviewCompanyLabel: 'Entreprise / Organisation',
+    reviewRoleLabel: 'Poste / Fonction',
+    reviewProjectLabel: 'Projet ou Service concerné',
+    reviewRatingLabel: 'Note',
+    reviewQuoteLabel: 'Votre Avis',
+    reviewQuotePlaceholder: 'Partagez votre retour sur notre collaboration ou nos solutions...',
+    reviewSubmitBtn: 'Publier mon Avis',
+    reviewSuccessTitle: 'Avis Enregistré',
+    reviewSuccessBody: 'Merci pour votre témoignage ! Votre avis a bien été enregistré et publié.',
   },
   services: {
     eyebrow: 'Services',
@@ -589,8 +662,6 @@ const FR_DICT: UiDictionary = {
     storyP2:
       'À travers le développement logiciel sur mesure, le web, le mobile, le design UI/UX et nos propres produits numériques, nous privilégions la solidité technique et la clarté d’usage.',
     principlesHeading: 'Nos Principes',
-    teamHeading: 'Direction & Ingénierie',
-    teamSub: 'Les architectes, designers et développeurs qui portent Synkron IS.',
     ctaTitle: 'Prêt à concrétiser votre projet ?',
     ctaButton: 'Démarrer un Projet',
   },
@@ -615,12 +686,26 @@ const FR_DICT: UiDictionary = {
       'Décrivez les grandes lignes de votre besoin afin que notre équipe vous adresse une réponse structurée.',
     nameLabel: 'Nom Complet',
     emailLabel: 'E-mail Professionnel',
+    subjectLabel: 'Objet',
     phoneLabel: 'Téléphone / WhatsApp (optionnel)',
     companyLabel: 'Entreprise / Organisation',
     serviceLabel: 'Service ou Produit Souhaité',
     budgetLabel: 'Enveloppe Estimée',
     timelineLabel: 'Échéance Souhaitée',
-    messageLabel: 'Détails du Projet / Message',
+    messageLabel: 'Message',
+    namePlaceholder: 'Jean-Marc Kabongo',
+    emailPlaceholder: 'vous@entreprise.com',
+    subjectPlaceholder: 'Développement sur mesure, partenariat ou demande de devis',
+    messagePlaceholder: 'Décrivez votre besoin, votre projet ou votre question...',
+    homeContactEyebrow: 'Contact Direct',
+    homeContactHeading: 'Échangeons sur Votre Projet.',
+    homeContactSubtitle:
+      'Écrivez directement à notre équipe d’ingénierie. Nous vous répondrons rapidement avec une proposition adaptée.',
+    homeContactSuccessTitle: 'Message Envoyé avec Succès',
+    homeContactSuccessBody:
+      'Merci pour votre prise de contact. Notre équipe a bien reçu votre message et vous répondra très prochainement.',
+    sendAnother: 'Envoyer un Autre Message',
+    submitError: 'Impossible d’envoyer le message pour le moment. Veuillez réessayer.',
     submitContact: 'Envoyer le Message',
     submitProject: 'Envoyer la Demande',
     submitting: 'Envoi en cours...',

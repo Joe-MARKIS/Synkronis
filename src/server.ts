@@ -8,10 +8,11 @@ import {asc, count, desc, eq, sql} from 'drizzle-orm';
 import express from 'express';
 import crypto from 'node:crypto';
 import {join} from 'node:path';
-import {db} from './db/index';
+import {db, withDbRetry} from './db/index';
 import {
   articles,
   auditLogs,
+  clientReviews,
   inquiries,
   mediaAssets,
   newsletterSubscribers,
@@ -110,14 +111,15 @@ app.get('/robots.txt', (_req, res) => {
 
 app.get('/sitemap.xml', async (req, res) => {
   try {
-    await ensureSeeded();
     const baseUrl = `${req.protocol}://${req.get('host') || 'synkronis.com'}`;
-    const [svcRows, projRows, prodRows, artRows] = await Promise.all([
-      db.select().from(services),
-      db.select().from(projects),
-      db.select().from(products),
-      db.select().from(articles),
-    ]);
+    const [svcRows, projRows, prodRows] = await withDbRetry(async () => {
+      await ensureSeeded();
+      return Promise.all([
+        db.select().from(services),
+        db.select().from(projects),
+        db.select().from(products),
+      ]);
+    });
 
     const staticPaths = [
       '',
@@ -125,7 +127,6 @@ app.get('/sitemap.xml', async (req, res) => {
       '/portfolio',
       '/digital-products',
       '/about',
-      '/insights',
       '/contact',
       '/start-project',
       '/faq',
@@ -152,14 +153,6 @@ app.get('/sitemap.xml', async (req, res) => {
       if (pr.publishedEn) urls.push(`${baseUrl}/en/digital-products/${pr.slug}`);
       if (pr.publishedFr) urls.push(`${baseUrl}/fr/digital-products/${pr.slug}`);
     }
-    for (const a of artRows) {
-      if (a.status === 'published' && a.publishedEn) {
-        urls.push(`${baseUrl}/en/insights/${a.slug}`);
-      }
-      if (a.status === 'published' && a.publishedFr) {
-        urls.push(`${baseUrl}/fr/insights/${a.slug}`);
-      }
-    }
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
       .map((u) => `  <url><loc>${u.replace(/&/g, '&amp;')}</loc></url>`)
@@ -178,16 +171,20 @@ app.get('/sitemap.xml', async (req, res) => {
 
 app.get('/api/public/bootstrap', async (_req, res) => {
   try {
-    await ensureSeeded();
-    const [svcRows, projRows, prodRows, artRows, teamRows, configRows] =
-      await Promise.all([
-        db.select().from(services).orderBy(asc(services.sortOrder), asc(services.id)),
-        db.select().from(projects).orderBy(desc(projects.featured), desc(projects.id)),
-        db.select().from(products).orderBy(desc(products.featured), asc(products.id)),
-        db.select().from(articles).orderBy(desc(articles.publishedAt)),
-        db.select().from(teamMembers).orderBy(asc(teamMembers.sortOrder), asc(teamMembers.id)),
-        db.select().from(siteConfigs),
-      ]);
+    const [svcRows, projRows, prodRows, reviewRows, configRows] =
+      await withDbRetry(async () => {
+        await ensureSeeded();
+        return Promise.all([
+          db.select().from(services).orderBy(asc(services.sortOrder), asc(services.id)),
+          db.select().from(projects).orderBy(desc(projects.featured), desc(projects.id)),
+          db.select().from(products).orderBy(desc(products.featured), asc(products.id)),
+          db
+            .select()
+            .from(clientReviews)
+            .orderBy(desc(clientReviews.featured), asc(clientReviews.sortOrder), desc(clientReviews.id)),
+          db.select().from(siteConfigs),
+        ]);
+      });
 
     const configMap: Record<string, unknown> = {};
     for (const row of configRows) {
@@ -198,8 +195,8 @@ app.get('/api/public/bootstrap', async (_req, res) => {
       services: svcRows,
       projects: projRows,
       products: prodRows,
-      articles: artRows.filter((a) => a.status === 'published'),
-      team: teamRows.filter((t) => t.isPublic),
+      articles: [],
+      reviews: reviewRows.filter((r) => r.published),
       settings: configMap['settings'] || {},
       homepage: configMap['homepage'] || {},
       faqs: (configMap['faqs'] as {items?: unknown[]} | undefined)?.items || [],
@@ -212,7 +209,6 @@ app.get('/api/public/bootstrap', async (_req, res) => {
 
 app.get('/api/public/search', async (req, res) => {
   try {
-    await ensureSeeded();
     const query = String(req.query['q'] || '').trim().toLowerCase();
     const lang = req.query['lang'] === 'fr' ? 'fr' : 'en';
     if (!query || query.length < 2) {
@@ -220,85 +216,91 @@ app.get('/api/public/search', async (req, res) => {
       return;
     }
 
-    const [svcRows, projRows, prodRows, artRows] = await Promise.all([
-      db.select().from(services),
-      db.select().from(projects),
-      db.select().from(products),
-      db.select().from(articles),
-    ]);
+    const [svcRows, projRows, prodRows] = await withDbRetry(async () => {
+      await ensureSeeded();
+      return Promise.all([
+        db.select().from(services),
+        db.select().from(projects),
+        db.select().from(products),
+      ]);
+    });
+
+    const getTr = <T extends object>(
+      translations: Partial<Record<'en' | 'fr', T>> | null | undefined,
+    ): Partial<T> => {
+      const alt = lang === 'fr' ? 'en' : 'fr';
+      return translations?.[lang] ?? translations?.[alt] ?? {};
+    };
 
     const matchService = svcRows
       .filter((s) => (lang === 'fr' ? s.publishedFr : s.publishedEn))
       .filter((s) => {
-        const t = s.translations[lang];
+        const t = getTr(s.translations);
+        const techs = Array.isArray(s.technologies) ? s.technologies : [];
         return (
-          t.title.toLowerCase().includes(query) ||
-          t.summary.toLowerCase().includes(query) ||
-          s.technologies.some((tech) => tech.toLowerCase().includes(query))
+          String(t.title || '').toLowerCase().includes(query) ||
+          String(t.summary || '').toLowerCase().includes(query) ||
+          String(t.tagline || '').toLowerCase().includes(query) ||
+          String(s.category || '').toLowerCase().includes(query) ||
+          techs.some((tech) => String(tech || '').toLowerCase().includes(query))
         );
       })
-      .map((s) => ({
-        slug: s.slug,
-        title: s.translations[lang].title,
-        subtitle: s.translations[lang].tagline,
-        category: s.category,
-      }));
+      .map((s) => {
+        const t = getTr(s.translations);
+        return {
+          slug: s.slug,
+          title: String(t.title || s.slug),
+          subtitle: String(t.tagline || t.summary || ''),
+          category: String(s.category || ''),
+        };
+      });
 
     const matchProject = projRows
       .filter((p) => (lang === 'fr' ? p.publishedFr : p.publishedEn))
       .filter((p) => {
-        const t = p.translations[lang];
+        const t = getTr(p.translations);
         return (
-          t.title.toLowerCase().includes(query) ||
-          t.shortDesc.toLowerCase().includes(query) ||
-          p.category.toLowerCase().includes(query)
+          String(t.title || '').toLowerCase().includes(query) ||
+          String(t.shortDesc || '').toLowerCase().includes(query) ||
+          String(p.category || '').toLowerCase().includes(query)
         );
       })
-      .map((p) => ({
-        slug: p.slug,
-        title: p.translations[lang].title,
-        subtitle: p.translations[lang].shortDesc,
-        category: p.category,
-      }));
+      .map((p) => {
+        const t = getTr(p.translations);
+        return {
+          slug: p.slug,
+          title: String(t.title || p.slug),
+          subtitle: String(t.shortDesc || ''),
+          category: String(p.category || ''),
+        };
+      });
 
     const matchProduct = prodRows
       .filter((pr) => (lang === 'fr' ? pr.publishedFr : pr.publishedEn))
       .filter((pr) => {
-        const t = pr.translations[lang];
+        const t = getTr(pr.translations);
         return (
-          t.title.toLowerCase().includes(query) ||
-          t.shortDesc.toLowerCase().includes(query) ||
-          pr.category.toLowerCase().includes(query)
+          String(t.title || '').toLowerCase().includes(query) ||
+          String(t.shortDesc || '').toLowerCase().includes(query) ||
+          String(t.tagline || '').toLowerCase().includes(query) ||
+          String(pr.category || '').toLowerCase().includes(query)
         );
       })
-      .map((pr) => ({
-        slug: pr.slug,
-        title: pr.translations[lang].title,
-        subtitle: pr.translations[lang].tagline,
-        category: pr.category,
-      }));
-
-    const matchArticle = artRows
-      .filter((a) => a.status === 'published' && (lang === 'fr' ? a.publishedFr : a.publishedEn))
-      .filter((a) => {
-        const t = a.translations[lang];
-        return (
-          t.title.toLowerCase().includes(query) ||
-          t.excerpt.toLowerCase().includes(query)
-        );
-      })
-      .map((a) => ({
-        slug: a.slug,
-        title: a.translations[lang].title,
-        subtitle: a.translations[lang].excerpt,
-        category: a.category,
-      }));
+      .map((pr) => {
+        const t = getTr(pr.translations);
+        return {
+          slug: pr.slug,
+          title: String(t.title || pr.slug),
+          subtitle: String(t.tagline || t.shortDesc || ''),
+          category: String(pr.category || ''),
+        };
+      });
 
     res.json({
       services: matchService.slice(0, 5),
       projects: matchProject.slice(0, 5),
       products: matchProduct.slice(0, 5),
-      articles: matchArticle.slice(0, 5),
+      articles: [],
     });
   } catch (error) {
     console.error('Public search failed:', error);
@@ -318,7 +320,8 @@ app.post(
       const email = String(body['email'] || '').trim().toLowerCase();
       const phone = String(body['phone'] || '').trim().slice(0, 40);
       const company = String(body['company'] || '').trim().slice(0, 120);
-      const serviceType = String(body['serviceType'] || '').trim().slice(0, 120);
+      const subject = String(body['subject'] || '').trim().slice(0, 120);
+      const serviceType = String(body['serviceType'] || subject || '').trim().slice(0, 120);
       const budget = String(body['budget'] || '').trim().slice(0, 80);
       const timeline = String(body['timeline'] || '').trim().slice(0, 80);
       const message = String(body['message'] || '').trim();
@@ -339,27 +342,85 @@ app.post(
         return;
       }
 
-      const [inserted] = await db
-        .insert(inquiries)
-        .values({
-          kind,
-          name,
-          email,
-          phone,
-          company,
-          serviceType,
-          budget,
-          timeline,
-          message,
-          language,
-          status: 'New',
-        })
-        .returning({id: inquiries.id});
+      const [inserted] = await withDbRetry(async () => {
+        await ensureSeeded();
+        return db
+          .insert(inquiries)
+          .values({
+            kind,
+            name,
+            email,
+            phone,
+            company,
+            serviceType,
+            budget,
+            timeline,
+            message,
+            language,
+            status: 'New',
+          })
+          .returning({id: inquiries.id});
+      });
 
       res.status(201).json({ok: true, id: inserted.id});
     } catch (error) {
       console.error('Inquiry submission failed:', error);
       res.status(500).json({error: 'Could not submit your inquiry.'});
+    }
+  },
+);
+
+app.post(
+  '/api/public/reviews',
+  rateLimit(6, 60_000),
+  async (req, res) => {
+    try {
+      await ensureSeeded();
+      const body = req.body as Record<string, unknown>;
+      const clientName = String(body['clientName'] || '').trim().slice(0, 120);
+      const company = String(body['company'] || '').trim().slice(0, 120);
+      const role = String(body['role'] || '').trim().slice(0, 120);
+      const projectOrService = String(body['projectOrService'] || '').trim().slice(0, 120);
+      const quote = String(body['quote'] || '').trim().slice(0, 1500);
+      const rawRating = Number(body['rating'] ?? 5);
+      const rating = Number.isFinite(rawRating)
+        ? Math.max(1, Math.min(5, Math.round(rawRating)))
+        : 5;
+
+      if (!clientName || clientName.length < 2) {
+        res.status(400).json({error: 'Please enter your name.'});
+        return;
+      }
+      if (!quote || quote.length < 10) {
+        res.status(400).json({error: 'Please enter a review of at least 10 characters.'});
+        return;
+      }
+
+      const [created] = await withDbRetry(async () => {
+        await ensureSeeded();
+        return db
+          .insert(clientReviews)
+          .values({
+            clientName,
+            company,
+            roleEn: role,
+            roleFr: role,
+            projectOrService,
+            rating,
+            quoteEn: quote,
+            quoteFr: quote,
+            avatarUrl: '',
+            published: true,
+            featured: true,
+            sortOrder: 0,
+          })
+          .returning();
+      });
+
+      res.status(201).json({ok: true, id: created.id, review: created});
+    } catch (error) {
+      console.error('Public review submission failed:', error);
+      res.status(500).json({error: 'Could not submit your review.'});
     }
   },
 );
@@ -377,10 +438,13 @@ app.post(
         res.status(400).json({error: 'Invalid email address.'});
         return;
       }
-      await db
-        .insert(newsletterSubscribers)
-        .values({email, language})
-        .onConflictDoNothing();
+      await withDbRetry(async () => {
+        await ensureSeeded();
+        return db
+          .insert(newsletterSubscribers)
+          .values({email, language})
+          .onConflictDoNothing();
+      });
       res.status(201).json({ok: true});
     } catch (error) {
       console.error('Newsletter subscription failed:', error);
@@ -582,7 +646,7 @@ app.get('/api/admin/dashboard', requireAuth, async (_req: AuthRequest, res) => {
       svcRows,
       projRows,
       prodRows,
-      artRows,
+      reviewRows,
       inqRows,
       mediaRows,
       recentAudits,
@@ -591,7 +655,7 @@ app.get('/api/admin/dashboard', requireAuth, async (_req: AuthRequest, res) => {
       db.select().from(services),
       db.select().from(projects),
       db.select().from(products),
-      db.select().from(articles),
+      db.select().from(clientReviews),
       db.select().from(inquiries).orderBy(desc(inquiries.createdAt)),
       db.select({value: count()}).from(mediaAssets),
       db.select().from(auditLogs).orderBy(desc(auditLogs.createdAt)).limit(12),
@@ -602,14 +666,16 @@ app.get('/api/admin/dashboard', requireAuth, async (_req: AuthRequest, res) => {
       svcRows.filter((s) => !s.publishedEn || !s.publishedFr).length +
       projRows.filter((p) => !p.publishedEn || !p.publishedFr).length +
       prodRows.filter((pr) => !pr.publishedEn || !pr.publishedFr).length +
-      artRows.filter((a) => a.status !== 'published').length;
+      reviewRows.filter((r) => !r.published).length;
 
     res.json({
       stats: {
         publishedServices: svcRows.filter((s) => s.publishedEn || s.publishedFr).length,
         publishedProjects: projRows.filter((p) => p.publishedEn || p.publishedFr).length,
         publishedProducts: prodRows.filter((pr) => pr.publishedEn || pr.publishedFr).length,
-        publishedArticles: artRows.filter((a) => a.status === 'published').length,
+        publishedArticles: 0,
+        publishedReviews: reviewRows.filter((r) => r.published).length,
+        pendingReviews: reviewRows.filter((r) => !r.published).length,
         contactMessages: inqRows.filter((i) => i.kind === 'contact').length,
         projectInquiries: inqRows.filter((i) => i.kind === 'project').length,
         newInquiries: inqRows.filter((i) => i.status === 'New').length,
@@ -767,7 +833,9 @@ app.post(
   async (req: AuthRequest, res) => {
     try {
       const b = req.body;
-      const slug = sanitizeSlug(b.slug || b.translations?.en?.title || `project-${Date.now()}`);
+      const slug = sanitizeSlug(
+        b.slug || b.translations?.en?.title || b.translations?.fr?.title || `project-${Date.now()}`,
+      );
       if (!isSafeUrl(b.coverImage) || !isSafeUrl(b.videoUrl) || !isSafeUrl(b.externalUrl)) {
         res.status(400).json({error: 'Invalid media URL.'});
         return;
@@ -890,7 +958,9 @@ app.post(
   async (req: AuthRequest, res) => {
     try {
       const b = req.body;
-      const slug = sanitizeSlug(b.slug || b.translations?.en?.title || `product-${Date.now()}`);
+      const slug = sanitizeSlug(
+        b.slug || b.translations?.en?.title || b.translations?.fr?.title || `product-${Date.now()}`,
+      );
       if (!isSafeUrl(b.coverImage) || !isSafeUrl(b.externalUrl) || !isSafeUrl(b.docsUrl)) {
         res.status(400).json({error: 'Invalid product URL.'});
         return;
@@ -1211,6 +1281,140 @@ app.delete(
     } catch (error) {
       console.error('Delete team member failed:', error);
       res.status(500).json({error: 'Failed to delete team member.'});
+    }
+  },
+);
+
+// --- Client Reviews CRUD ---
+app.get('/api/admin/reviews', requireAuth, async (_req, res) => {
+  try {
+    await ensureSeeded();
+    const rows = await db
+      .select()
+      .from(clientReviews)
+      .orderBy(desc(clientReviews.featured), asc(clientReviews.sortOrder), desc(clientReviews.id));
+    res.json(rows);
+  } catch (error) {
+    console.error('Failed to list reviews:', error);
+    res.status(500).json({error: 'Failed to load client reviews.'});
+  }
+});
+
+app.post(
+  '/api/admin/reviews',
+  requireAuth,
+  requireRole(['super_admin', 'administrator', 'editor']),
+  async (req: AuthRequest, res) => {
+    try {
+      const b = req.body;
+      if (!isSafeUrl(b.avatarUrl)) {
+        res.status(400).json({error: 'Invalid avatar URL.'});
+        return;
+      }
+      const rawRating = Number(b.rating ?? 5);
+      const rating = Number.isFinite(rawRating)
+        ? Math.max(1, Math.min(5, Math.round(rawRating)))
+        : 5;
+      const quoteEn = String(b.quoteEn || b.quoteFr || '').trim();
+      const quoteFr = String(b.quoteFr || b.quoteEn || '').trim();
+      if (!String(b.clientName || '').trim() || !quoteEn) {
+        res.status(400).json({error: 'Client name and review quote are required.'});
+        return;
+      }
+      const [created] = await db
+        .insert(clientReviews)
+        .values({
+          clientName: String(b.clientName).trim(),
+          company: String(b.company || '').trim(),
+          roleEn: String(b.roleEn || b.roleFr || '').trim(),
+          roleFr: String(b.roleFr || b.roleEn || '').trim(),
+          projectOrService: String(b.projectOrService || '').trim(),
+          rating,
+          quoteEn,
+          quoteFr,
+          avatarUrl: String(b.avatarUrl || ''),
+          published: b.published !== false,
+          featured: b.featured !== false,
+          sortOrder: Number(b.sortOrder || 0),
+        })
+        .returning();
+      await writeAuditLog(req, 'CREATE', 'review', created.id, `Created review from ${created.clientName}`);
+      res.status(201).json(created);
+    } catch (error) {
+      console.error('Create review failed:', error);
+      res.status(400).json({error: 'Failed to create client review.'});
+    }
+  },
+);
+
+app.put(
+  '/api/admin/reviews/:id',
+  requireAuth,
+  requireRole(['super_admin', 'administrator', 'editor', 'translator']),
+  async (req: AuthRequest, res) => {
+    try {
+      const id = Number(req.params['id']);
+      const b = req.body;
+      if (!isSafeUrl(b.avatarUrl)) {
+        res.status(400).json({error: 'Invalid avatar URL.'});
+        return;
+      }
+      const rawRating = Number(b.rating ?? 5);
+      const rating = Number.isFinite(rawRating)
+        ? Math.max(1, Math.min(5, Math.round(rawRating)))
+        : 5;
+      const [updated] = await db
+        .update(clientReviews)
+        .set({
+          clientName: String(b.clientName || 'Client').trim(),
+          company: String(b.company || '').trim(),
+          roleEn: String(b.roleEn || b.roleFr || '').trim(),
+          roleFr: String(b.roleFr || b.roleEn || '').trim(),
+          projectOrService: String(b.projectOrService || '').trim(),
+          rating,
+          quoteEn: String(b.quoteEn || b.quoteFr || '').trim(),
+          quoteFr: String(b.quoteFr || b.quoteEn || '').trim(),
+          avatarUrl: String(b.avatarUrl || ''),
+          published: Boolean(b.published),
+          featured: Boolean(b.featured),
+          sortOrder: Number(b.sortOrder || 0),
+          updatedAt: new Date(),
+        })
+        .where(eq(clientReviews.id, id))
+        .returning();
+      if (!updated) {
+        res.status(404).json({error: 'Client review not found.'});
+        return;
+      }
+      await writeAuditLog(req, 'UPDATE', 'review', id, `Updated review from ${updated.clientName}`);
+      res.json(updated);
+    } catch (error) {
+      console.error('Update review failed:', error);
+      res.status(400).json({error: 'Failed to update client review.'});
+    }
+  },
+);
+
+app.delete(
+  '/api/admin/reviews/:id',
+  requireAuth,
+  requireRole(['super_admin', 'administrator']),
+  async (req: AuthRequest, res) => {
+    try {
+      const id = Number(req.params['id']);
+      const [deleted] = await db
+        .delete(clientReviews)
+        .where(eq(clientReviews.id, id))
+        .returning();
+      if (!deleted) {
+        res.status(404).json({error: 'Client review not found.'});
+        return;
+      }
+      await writeAuditLog(req, 'DELETE', 'review', id, `Deleted review from ${deleted.clientName}`);
+      res.json({ok: true});
+    } catch (error) {
+      console.error('Delete review failed:', error);
+      res.status(500).json({error: 'Failed to delete client review.'});
     }
   },
 );

@@ -66,8 +66,8 @@ import {AdminApiService, DashboardPayload} from '../../core/services/admin-api';
             <p class="font-mono-nums text-2xl font-semibold text-white">{{ d.stats.publishedProducts }}</p>
           </div>
           <div class="surface-card rounded-xl p-5 space-y-1">
-            <p class="text-xs text-white/50">Published Articles</p>
-            <p class="font-mono-nums text-2xl font-semibold text-white">{{ d.stats.publishedArticles }}</p>
+            <p class="text-xs text-white/50">Client Reviews</p>
+            <p class="font-mono-nums text-2xl font-semibold text-[#5C9DFF]">{{ d.stats.publishedReviews }}</p>
           </div>
           <div class="surface-card rounded-xl p-5 space-y-1">
             <p class="text-xs text-white/50">New Inquiries</p>
@@ -88,17 +88,21 @@ import {AdminApiService, DashboardPayload} from '../../core/services/admin-api';
         </div>
 
         <!-- Shortcuts -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <a routerLink="/admin/homepage" class="surface-card rounded-xl p-4 flex items-center justify-between hover:border-white/25">
             <span class="text-sm font-medium text-white">Edit Homepage</span>
             <mat-icon class="!text-[18px] text-white/50">arrow_forward</mat-icon>
           </a>
-          <a routerLink="/admin/insights" class="surface-card rounded-xl p-4 flex items-center justify-between hover:border-white/25">
-            <span class="text-sm font-medium text-white">Write an Article</span>
+          <a routerLink="/admin/portfolio" class="surface-card rounded-xl p-4 flex items-center justify-between hover:border-white/25">
+            <span class="text-sm font-medium text-white">Manage Portfolio</span>
             <mat-icon class="!text-[18px] text-white/50">arrow_forward</mat-icon>
           </a>
-          <a routerLink="/admin/inquiries" class="surface-card rounded-xl p-4 flex items-center justify-between hover:border-white/25">
-            <span class="text-sm font-medium text-white">View Messages</span>
+          <a routerLink="/admin/products" class="surface-card rounded-xl p-4 flex items-center justify-between hover:border-white/25">
+            <span class="text-sm font-medium text-white">Manage Digital Products</span>
+            <mat-icon class="!text-[18px] text-white/50">arrow_forward</mat-icon>
+          </a>
+          <a routerLink="/admin/reviews" class="surface-card rounded-xl p-4 flex items-center justify-between hover:border-white/25">
+            <span class="text-sm font-medium text-white">Manage Client Reviews</span>
             <mat-icon class="!text-[18px] text-white/50">arrow_forward</mat-icon>
           </a>
         </div>

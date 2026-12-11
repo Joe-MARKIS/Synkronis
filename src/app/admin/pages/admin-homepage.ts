@@ -249,9 +249,12 @@ export class AdminHomepagePage implements OnInit {
 
   async ngOnInit(): Promise<void> {
     const cfg = await this.api.getConfig<HomepageConfig>('homepage');
-    const order = [...(cfg.sectionsOrder || [])];
+    const order = [...(cfg.sectionsOrder || [])].filter((s) => s.id !== 'insights');
     if (!order.some((s) => s.id === 'partners')) {
       order.push({id: 'partners', visible: true, order: 2});
+    }
+    if (!order.some((s) => s.id === 'reviews')) {
+      order.push({id: 'reviews', visible: true, order: 10});
     }
     cfg.sectionsOrder = order.sort((a, b) => a.order - b.order);
     this.hp.set(cfg);

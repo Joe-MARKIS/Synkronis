@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, inject, OnInit, signal} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, inject, OnInit, signal} from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
 import {CmsProduct, ProductTranslation} from '../../core/models/cms.models';
 import {AdminApiService} from '../../core/services/admin-api';
@@ -43,6 +43,21 @@ function emptyProductTranslation(): ProductTranslation {
         </button>
       </div>
 
+      <div class="grid grid-cols-3 gap-4">
+        <div class="surface-card rounded-xl p-4 space-y-1">
+          <p class="text-xs text-white/50">Total Products</p>
+          <p class="font-mono-nums text-xl font-semibold text-white">{{ items().length }}</p>
+        </div>
+        <div class="surface-card rounded-xl p-4 space-y-1">
+          <p class="text-xs text-white/50">Published</p>
+          <p class="font-mono-nums text-xl font-semibold text-[#5C9DFF]">{{ publishedCount() }}</p>
+        </div>
+        <div class="surface-card rounded-xl p-4 space-y-1">
+          <p class="text-xs text-white/50">Featured (Homepage)</p>
+          <p class="font-mono-nums text-xl font-semibold text-[#A879FF]">{{ featuredCount() }}</p>
+        </div>
+      </div>
+
       @if (notice()) {
         <div class="rounded-xl px-4 py-3 text-xs bg-[#5C9DFF]/15 border border-[#5C9DFF]/30 text-[#5C9DFF]">
           {{ notice() }}
@@ -83,6 +98,7 @@ function emptyProductTranslation(): ProductTranslation {
             <div class="space-y-1">
               <label for="prod-status" class="block text-xs text-white/65">Availability Status</label>
               <select id="prod-status" [value]="item.status" (change)="item.status = $any($event.target).value" class="w-full px-3 py-2 rounded-lg bg-[#090A0F] border border-white/10 text-xs text-white">
+                <option value="Under Construction">Under Construction</option>
                 <option value="Available">Available</option>
                 <option value="Beta">Beta</option>
                 <option value="Coming Soon">Coming Soon</option>
@@ -164,6 +180,7 @@ function emptyProductTranslation(): ProductTranslation {
               <th class="py-3 px-4 font-medium">Product</th>
               <th class="py-3 px-4 font-medium">Category</th>
               <th class="py-3 px-4 font-medium">Stage</th>
+              <th class="py-3 px-4 font-medium">Featured</th>
               <th class="py-3 px-4 font-medium">EN / FR</th>
               <th class="py-3 px-4 font-medium text-right">Actions</th>
             </tr>
@@ -172,11 +189,22 @@ function emptyProductTranslation(): ProductTranslation {
             @for (prod of items(); track prod.id) {
               <tr class="hover:bg-white/[0.02]">
                 <td class="py-3 px-4">
-                  <div class="font-medium text-white">{{ prod.translations.en.title }}</div>
+                  <div class="font-medium text-white">{{ prod.translations.en.title || prod.translations.fr.title || prod.slug }}</div>
                   <div class="text-[11px] text-white/45">{{ prod.slug }}</div>
                 </td>
                 <td class="py-3 px-4 text-white/65">{{ prod.category }}</td>
                 <td class="py-3 px-4 text-[#5C9DFF]">{{ prod.status }}</td>
+                <td class="py-3 px-4">
+                  <button
+                    type="button"
+                    (click)="toggleFeatured(prod)"
+                    class="text-xs cursor-pointer"
+                    [class.text-[#A879FF]]="prod.featured"
+                    [class.text-white/35]="!prod.featured"
+                  >
+                    {{ prod.featured ? 'Featured' : 'Standard' }}
+                  </button>
+                </td>
                 <td class="py-3 px-4 space-x-2">
                   <span [class.text-[#5C9DFF]]="prod.publishedEn" [class.text-white/35]="!prod.publishedEn">EN</span>
                   <span>/</span>
@@ -202,6 +230,13 @@ export class AdminProductsPage implements OnInit {
   readonly editing = signal<CmsProduct | null>(null);
   readonly saving = signal(false);
   readonly notice = signal<string | null>(null);
+
+  readonly publishedCount = computed(
+    () => this.items().filter((p) => p.publishedEn || p.publishedFr).length,
+  );
+  readonly featuredCount = computed(
+    () => this.items().filter((p) => p.featured).length,
+  );
 
   async ngOnInit(): Promise<void> {
     await this.reload();
@@ -233,9 +268,35 @@ export class AdminProductsPage implements OnInit {
     });
   }
 
+  async toggleFeatured(prod: CmsProduct): Promise<void> {
+    const updated = structuredClone(prod);
+    updated.featured = !updated.featured;
+    await this.api.updateProduct(prod.id, updated);
+    await this.reload();
+    await this.store.loadBootstrap(true);
+  }
+
   async save(): Promise<void> {
     const item = this.editing();
     if (!item) return;
+    if (!item.translations.en.title && item.translations.fr.title) {
+      item.translations.en.title = item.translations.fr.title;
+    }
+    if (!item.translations.fr.title && item.translations.en.title) {
+      item.translations.fr.title = item.translations.en.title;
+    }
+    if (!item.translations.en.tagline && item.translations.fr.tagline) {
+      item.translations.en.tagline = item.translations.fr.tagline;
+    }
+    if (!item.translations.fr.tagline && item.translations.en.tagline) {
+      item.translations.fr.tagline = item.translations.en.tagline;
+    }
+    if (!item.translations.en.shortDesc && item.translations.fr.shortDesc) {
+      item.translations.en.shortDesc = item.translations.fr.shortDesc;
+    }
+    if (!item.translations.fr.shortDesc && item.translations.en.shortDesc) {
+      item.translations.fr.shortDesc = item.translations.en.shortDesc;
+    }
     this.saving.set(true);
     try {
       if (item.id > 0) {
@@ -255,7 +316,7 @@ export class AdminProductsPage implements OnInit {
 
   async remove(prod: CmsProduct): Promise<void> {
     await this.api.deleteProduct(prod.id);
-    this.notice.set(`Deleted product "${prod.translations.en.title}".`);
+    this.notice.set(`Deleted product "${prod.translations.en.title || prod.translations.fr.title || prod.slug}".`);
     await this.reload();
     await this.store.loadBootstrap(true);
   }

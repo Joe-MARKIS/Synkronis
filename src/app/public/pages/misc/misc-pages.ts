@@ -91,7 +91,7 @@ export class FaqPage implements OnInit {
             Les données soumises via nos formulaires de contact et de demande de projet sont traitées exclusivement pour répondre à vos sollicitations commerciales et techniques. Elles ne sont ni cédées ni revendues à des tiers.
           </p>
           <p>
-            Pour toute demande relative à vos données personnelles ou aux conditions de prestation, écrivez-nous à {{ store.settings()?.contactEmail || 'contact@synkronis.com' }}.
+            Pour toute demande relative à vos données personnelles ou aux conditions de prestation, écrivez-nous à {{ store.settings()?.contactEmail || 'johnbishik01@gmail.com' }}.
           </p>
         } @else {
           <p>
@@ -101,7 +101,7 @@ export class FaqPage implements OnInit {
             Information submitted via contact or project scoping forms is used solely to evaluate and respond to your engineering or product inquiry. Synkron IS never sells or rents client inquiry data to third parties.
           </p>
           <p>
-            For questions concerning privacy, terms of engagement, or cookie settings, contact {{ store.settings()?.contactEmail || 'contact@synkronis.com' }}.
+            For questions concerning privacy, terms of engagement, or cookie settings, contact {{ store.settings()?.contactEmail || 'johnbishik01@gmail.com' }}.
           </p>
         }
       </div>

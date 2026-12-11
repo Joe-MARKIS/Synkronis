@@ -94,11 +94,6 @@ import {I18nService} from '../../../core/services/i18n';
                   {{ i18n.dict().nav.products }}
                 </a>
               </li>
-              <li>
-                <a [routerLink]="i18n.link('/insights')" class="hover:text-white transition-colors">
-                  {{ i18n.dict().nav.insights }}
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -129,15 +124,14 @@ import {I18nService} from '../../../core/services/i18n';
             <ul class="space-y-2.5 text-sm">
               <li>
                 <a
-                  [href]="'mailto:' + (store.settings()?.contactEmail || 'contact@synkronis.com')"
+                  [href]="'mailto:' + (store.settings()?.contactEmail || 'johnbishik01@gmail.com')"
                   class="hover:text-white transition-colors"
                 >
-                  {{ store.settings()?.contactEmail || 'contact@synkronis.com' }}
+                  {{ store.settings()?.contactEmail || 'johnbishik01@gmail.com' }}
                 </a>
               </li>
-              @if (store.settings()?.phone) {
-                <li class="font-mono-nums text-white/60">{{ store.settings()?.phone }}</li>
-              }
+              <li class="font-mono-nums text-white/60">{{ store.settings()?.phone || '0902067932' }}</li>
+              <li class="text-white/60">{{ store.settings()?.address || 'Kinshasa' }}</li>
               <li>
                 <a [routerLink]="i18n.link('/contact')" class="hover:text-white transition-colors">
                   {{ i18n.dict().nav.contact }}
@@ -175,9 +169,6 @@ import {I18nService} from '../../../core/services/i18n';
             </a>
             <a [routerLink]="i18n.link('/cookie-policy')" class="hover:text-white transition-colors">
               {{ i18n.dict().footer.cookies }}
-            </a>
-            <a routerLink="/admin" class="hover:text-white transition-colors">
-              {{ i18n.dict().footer.adminLink }}
             </a>
             <div class="flex items-center gap-2 text-white/65">
               <button

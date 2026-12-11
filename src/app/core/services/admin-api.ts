@@ -6,6 +6,7 @@ import {
   AnalyticsOverview,
   AuditLogEntry,
   CmsArticle,
+  CmsClientReview,
   CmsInquiry,
   CmsMediaAsset,
   CmsProduct,
@@ -21,6 +22,8 @@ export interface DashboardPayload {
     publishedProjects: number;
     publishedProducts: number;
     publishedArticles: number;
+    publishedReviews: number;
+    pendingReviews: number;
     contactMessages: number;
     projectInquiries: number;
     newInquiries: number;
@@ -165,6 +168,31 @@ export class AdminApiService {
   async deleteTeamMember(id: number): Promise<void> {
     const headers = await this.getHeaders();
     await firstValueFrom(this.http.delete(`/api/admin/team/${id}`, {headers}));
+  }
+
+  // Client Reviews
+  async listReviews(): Promise<CmsClientReview[]> {
+    const headers = await this.getHeaders();
+    return firstValueFrom(this.http.get<CmsClientReview[]>('/api/admin/reviews', {headers}));
+  }
+  async createReview(payload: Partial<CmsClientReview>): Promise<CmsClientReview> {
+    const headers = await this.getHeaders();
+    return firstValueFrom(
+      this.http.post<CmsClientReview>('/api/admin/reviews', payload, {headers}),
+    );
+  }
+  async updateReview(
+    id: number,
+    payload: Partial<CmsClientReview>,
+  ): Promise<CmsClientReview> {
+    const headers = await this.getHeaders();
+    return firstValueFrom(
+      this.http.put<CmsClientReview>(`/api/admin/reviews/${id}`, payload, {headers}),
+    );
+  }
+  async deleteReview(id: number): Promise<void> {
+    const headers = await this.getHeaders();
+    await firstValueFrom(this.http.delete(`/api/admin/reviews/${id}`, {headers}));
   }
 
   // Inquiries

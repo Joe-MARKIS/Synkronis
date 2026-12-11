@@ -147,6 +147,7 @@ export interface SiteSettings {
   shortBrand: string;
   contactEmail: string;
   phone: string;
+  address?: string;
   whatsappNumber: string;
   whatsappEnabled: boolean;
   whatsappMessageEn: string;
@@ -204,12 +205,30 @@ export interface GlobalFaqItem {
   fr: {question: string; answer: string};
 }
 
+export interface CmsClientReview {
+  id: number;
+  clientName: string;
+  company: string;
+  roleEn: string;
+  roleFr: string;
+  projectOrService: string;
+  rating: number;
+  quoteEn: string;
+  quoteFr: string;
+  avatarUrl: string;
+  published: boolean;
+  featured: boolean;
+  sortOrder: number;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface PublicBootstrapResponse {
   services: CmsService[];
   projects: CmsProject[];
   products: CmsProduct[];
   articles: CmsArticle[];
-  team: CmsTeamMember[];
+  reviews: CmsClientReview[];
   settings: SiteSettings;
   homepage: HomepageConfig;
   faqs: GlobalFaqItem[];

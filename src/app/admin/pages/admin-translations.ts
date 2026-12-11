@@ -1,12 +1,12 @@
 import {ChangeDetectionStrategy, Component, computed, inject, OnInit, signal} from '@angular/core';
 import {RouterLink} from '@angular/router';
 import {MatIconModule} from '@angular/material/icon';
-import {CmsArticle, CmsProduct, CmsProject, CmsService} from '../../core/models/cms.models';
+import {CmsProduct, CmsProject, CmsService} from '../../core/models/cms.models';
 import {AdminApiService} from '../../core/services/admin-api';
 import {CmsStore} from '../../core/services/cms-store';
 
 interface AuditRow {
-  kind: 'service' | 'project' | 'product' | 'article';
+  kind: 'service' | 'project' | 'product';
   kindLabel: string;
   editRoute: string;
   id: number;
@@ -16,7 +16,7 @@ interface AuditRow {
   publishedEn: boolean;
   publishedFr: boolean;
   missingFields: string[];
-  raw: CmsService | CmsProject | CmsProduct | CmsArticle;
+  raw: CmsService | CmsProject | CmsProduct;
 }
 
 @Component({
@@ -154,7 +154,6 @@ export class AdminTranslationsPage implements OnInit {
     {key: 'service', label: 'Services'},
     {key: 'project', label: 'Portfolio'},
     {key: 'product', label: 'Digital Products'},
-    {key: 'article', label: 'Insights'},
   ];
 
   readonly completeCount = computed(
@@ -181,11 +180,10 @@ export class AdminTranslationsPage implements OnInit {
   }
 
   async reload(): Promise<void> {
-    const [svcs, projs, prods, arts] = await Promise.all([
+    const [svcs, projs, prods] = await Promise.all([
       this.api.listServices(),
       this.api.listProjects(),
       this.api.listProducts(),
-      this.api.listArticles(),
     ]);
 
     const compiled: AuditRow[] = [];
@@ -253,27 +251,6 @@ export class AdminTranslationsPage implements OnInit {
       });
     }
 
-    for (const a of arts) {
-      const missing: string[] = [];
-      if (!a.translations.en.title) missing.push('EN title');
-      if (!a.translations.en.content) missing.push('EN content');
-      if (!a.translations.fr.title) missing.push('FR title');
-      if (!a.translations.fr.content) missing.push('FR content');
-      compiled.push({
-        kind: 'article',
-        kindLabel: 'Insight Article',
-        editRoute: '/admin/insights',
-        id: a.id,
-        slug: a.slug,
-        titleEn: a.translations.en.title,
-        titleFr: a.translations.fr.title,
-        publishedEn: a.publishedEn,
-        publishedFr: a.publishedFr,
-        missingFields: missing,
-        raw: a,
-      });
-    }
-
     this.rows.set(compiled);
   }
 
@@ -284,10 +261,8 @@ export class AdminTranslationsPage implements OnInit {
       await this.api.updateService(row.id, {...(row.raw as CmsService), publishedEn: nextEn, publishedFr: nextFr});
     } else if (row.kind === 'project') {
       await this.api.updateProject(row.id, {...(row.raw as CmsProject), publishedEn: nextEn, publishedFr: nextFr});
-    } else if (row.kind === 'product') {
-      await this.api.updateProduct(row.id, {...(row.raw as CmsProduct), publishedEn: nextEn, publishedFr: nextFr});
     } else {
-      await this.api.updateArticle(row.id, {...(row.raw as CmsArticle), publishedEn: nextEn, publishedFr: nextFr});
+      await this.api.updateProduct(row.id, {...(row.raw as CmsProduct), publishedEn: nextEn, publishedFr: nextFr});
     }
     this.notice.set(`Updated ${lang.toUpperCase()} publication state for "${row.slug}".`);
     await this.reload();

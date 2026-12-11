@@ -48,42 +48,35 @@ import {I18nService} from '../../../core/services/i18n';
           <a
             [routerLink]="i18n.link('/services')"
             routerLinkActive="text-white underline decoration-[#A879FF] decoration-2 underline-offset-8"
-            class="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1"
+            class="hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 py-1 hover:underline decoration-white/30 decoration-2 underline-offset-8"
           >
             {{ i18n.dict().nav.services }}
           </a>
           <a
             [routerLink]="i18n.link('/portfolio')"
-            routerLinkActive="text-white underline decoration-[#A879FF] decoration-2 underline-offset-8"
-            class="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1"
+            routerLinkActive="text-white underline decoration-[#5C9DFF] decoration-2 underline-offset-8"
+            class="hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 py-1 hover:underline decoration-white/30 decoration-2 underline-offset-8"
           >
             {{ i18n.dict().nav.portfolio }}
           </a>
           <a
             [routerLink]="i18n.link('/digital-products')"
-            routerLinkActive="text-white underline decoration-[#A879FF] decoration-2 underline-offset-8"
-            class="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1"
+            routerLinkActive="text-white underline decoration-[#38BDF8] decoration-2 underline-offset-8"
+            class="hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 py-1 hover:underline decoration-white/30 decoration-2 underline-offset-8"
           >
             {{ i18n.dict().nav.products }}
           </a>
           <a
-            [routerLink]="i18n.link('/insights')"
-            routerLinkActive="text-white underline decoration-[#A879FF] decoration-2 underline-offset-8"
-            class="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1"
-          >
-            {{ i18n.dict().nav.insights }}
-          </a>
-          <a
             [routerLink]="i18n.link('/about')"
             routerLinkActive="text-white underline decoration-[#A879FF] decoration-2 underline-offset-8"
-            class="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1"
+            class="hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 py-1 hover:underline decoration-white/30 decoration-2 underline-offset-8"
           >
             {{ i18n.dict().nav.about }}
           </a>
           <a
             [routerLink]="i18n.link('/contact')"
-            routerLinkActive="text-white underline decoration-[#A879FF] decoration-2 underline-offset-8"
-            class="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1"
+            routerLinkActive="text-white underline decoration-[#5C9DFF] decoration-2 underline-offset-8"
+            class="hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 py-1 hover:underline decoration-white/30 decoration-2 underline-offset-8"
           >
             {{ i18n.dict().nav.contact }}
           </a>
@@ -130,16 +123,6 @@ import {I18nService} from '../../../core/services/i18n';
               FR
             </button>
           </div>
-
-          <a
-            routerLink="/admin"
-            (click)="mobileOpen.set(false)"
-            [attr.aria-label]="i18n.dict().nav.admin"
-            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs font-semibold btn-subtle-color whitespace-nowrap shrink-0"
-          >
-            <mat-icon class="!text-[16px] !w-4 !h-4 text-[#A879FF]">admin_panel_settings</mat-icon>
-            <span>{{ i18n.dict().nav.admin }}</span>
-          </a>
 
           <a
             [routerLink]="i18n.link('/start-project')"
@@ -199,13 +182,6 @@ import {I18nService} from '../../../core/services/i18n';
             {{ i18n.dict().nav.products }}
           </a>
           <a
-            [routerLink]="i18n.link('/insights')"
-            (click)="mobileOpen.set(false)"
-            class="block px-3 py-2.5 rounded-lg text-sm text-white/85 hover:bg-[#5C9DFF]/10 hover:text-white transition-colors"
-          >
-            {{ i18n.dict().nav.insights }}
-          </a>
-          <a
             [routerLink]="i18n.link('/about')"
             (click)="mobileOpen.set(false)"
             class="block px-3 py-2.5 rounded-lg text-sm text-white/85 hover:bg-[#A879FF]/10 hover:text-white transition-colors"
@@ -220,19 +196,11 @@ import {I18nService} from '../../../core/services/i18n';
             {{ i18n.dict().nav.contact }}
           </a>
 
-          <div class="pt-3 mt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2.5">
-            <a
-              routerLink="/admin"
-              (click)="mobileOpen.set(false)"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold btn-subtle-color"
-            >
-              <mat-icon class="!text-[16px] !w-4 !h-4 text-[#A879FF]">admin_panel_settings</mat-icon>
-              <span>{{ i18n.dict().nav.admin }}</span>
-            </a>
+          <div class="pt-3 mt-3 border-t border-white/[0.08]">
             <a
               [routerLink]="i18n.link('/start-project')"
               (click)="mobileOpen.set(false)"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold btn-accent"
+              class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-semibold btn-accent"
             >
               <span>{{ i18n.dict().nav.startProject }}</span>
               <mat-icon class="!text-[16px] !w-4 !h-4">arrow_outward</mat-icon>
@@ -240,6 +208,13 @@ import {I18nService} from '../../../core/services/i18n';
           </div>
         </div>
       }
+      <!-- Apple-style hairline reading progress indicator -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-[#A879FF] via-[#5C9DFF] to-[#38BDF8] transition-opacity duration-200"
+        [style.transform]="'scaleX(' + scrollProgress() + ')'"
+        [style.opacity]="scrollProgress() > 0.01 ? 0.9 : 0"
+      ></div>
     </header>
     <div class="h-16 w-full shrink-0" aria-hidden="true"></div>
   `,
@@ -254,10 +229,11 @@ export class Navbar {
   readonly openSearch = output<void>();
   readonly mobileOpen = signal<boolean>(false);
   readonly scrolled = signal<boolean>(false);
+  readonly scrollProgress = signal<number>(0);
 
   readonly headerClass = computed(() =>
     this.scrolled()
-      ? 'fixed top-0 left-0 right-0 z-50 w-full border-b border-white/[0.16] bg-[#030407]/95 backdrop-blur-xl shadow-lg shadow-black/60 transition-all duration-200'
+      ? 'fixed top-0 left-0 right-0 z-50 w-full border-b border-white/[0.14] bg-[#06070D]/88 backdrop-blur-2xl backdrop-saturate-150 shadow-xl shadow-black/60 transition-all duration-200'
       : 'fixed top-0 left-0 right-0 z-50 w-full border-b border-white/[0.08] bg-[#090A0F]/45 backdrop-blur-md transition-all duration-200',
   );
 
@@ -275,6 +251,11 @@ export class Navbar {
           targetScrollTop,
         );
         this.scrolled.set(scrollTop > 10);
+        const docHeight =
+          (document.documentElement?.scrollHeight || 0) -
+          (window.innerHeight || 0);
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+        this.scrollProgress.set(ratio);
       };
 
       const onOutsidePointerDown = (event: PointerEvent) => {

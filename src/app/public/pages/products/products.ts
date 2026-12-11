@@ -5,22 +5,25 @@ import {CmsStore} from '../../../core/services/cms-store';
 import {I18nService} from '../../../core/services/i18n';
 import {Breadcrumbs} from '../../../shared/components/breadcrumbs/breadcrumbs';
 import {MediaImage} from '../../../shared/components/media-image/media-image';
+import {RevealDirective} from '../../../shared/directives/reveal.directive';
+import {SpotlightDirective} from '../../../shared/directives/spotlight.directive';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-products-page',
-  imports: [RouterLink, MatIconModule, Breadcrumbs, MediaImage],
+  imports: [RouterLink, MatIconModule, Breadcrumbs, MediaImage, RevealDirective, SpotlightDirective],
   template: `
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 space-y-16">
-      <div class="max-w-3xl space-y-4">
+    <section class="relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 space-y-16">
+      <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-[#38BDF8]/12 blur-[130px]"></div>
+      <div class="relative max-w-3xl space-y-4 animate-hero-rise">
         <app-breadcrumbs [items]="[{label: i18n.dict().nav.products}]" />
-        <p class="text-xs font-medium tracking-wide text-[#A879FF]">
+        <p class="text-xs font-medium tracking-wide text-[#38BDF8]">
           {{ i18n.dict().products.eyebrow }}
         </p>
-        <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-white headline-balance">
+        <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight headline-balance text-gradient-brand">
           {{ i18n.dict().products.heading }}
         </h1>
-        <p class="text-base sm:text-lg text-white/65 leading-relaxed">
+        <p class="text-base sm:text-lg text-white/70 leading-relaxed">
           {{ i18n.dict().products.subtitle }}
         </p>
       </div>
@@ -29,6 +32,7 @@ import {MediaImage} from '../../../shared/components/media-image/media-image';
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
         <h2 class="font-display text-2xl font-semibold text-white">
           {{ i18n.dict().products.allHeading }}
+          <span class="font-mono-nums text-base text-[#A879FF]/80 ml-1.5">({{ filtered().length }})</span>
         </h2>
         <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-white/[0.04] border border-white/[0.08]">
           @for (cat of categories(); track cat) {
@@ -48,15 +52,19 @@ import {MediaImage} from '../../../shared/components/media-image/media-image';
 
       <!-- Product Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        @for (prod of filtered(); track prod.id) {
+        @for (prod of filtered(); track prod.id; let idx = $index) {
           <article
-            class="group surface-card-elevated rounded-2xl overflow-hidden flex flex-col hover:border-[#A879FF]/50 transition-all duration-150"
+            appReveal
+            [revealDelay]="(idx % 2) * 80"
+            appSpotlight
+            spotlightColor="rgba(168, 121, 255, 0.16)"
+            class="group surface-card-elevated rounded-2xl overflow-hidden flex flex-col hover:border-[#A879FF]/45"
           >
             <div class="aspect-[16/9] overflow-hidden">
               <app-media-image
                 [src]="prod.coverImage"
                 [alt]="prod.translations[i18n.lang()].title"
-                imgClass="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                imgClass="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
               />
             </div>
             <div class="p-7 flex-1 flex flex-col justify-between gap-6">
@@ -70,13 +78,13 @@ import {MediaImage} from '../../../shared/components/media-image/media-image';
                   </div>
                 </div>
                 <h3 class="font-display text-2xl font-semibold text-white group-hover:text-[#A879FF] transition-colors">
-                  {{ prod.translations[i18n.lang()].title }}
+                  {{ prod.translations[i18n.lang()].title || prod.translations[i18n.lang() === 'fr' ? 'en' : 'fr'].title }}
                 </h3>
                 <p class="text-sm text-white/75 font-medium">
-                  {{ prod.translations[i18n.lang()].tagline }}
+                  {{ prod.translations[i18n.lang()].tagline || prod.translations[i18n.lang() === 'fr' ? 'en' : 'fr'].tagline }}
                 </p>
                 <p class="text-sm text-white/60 leading-relaxed">
-                  {{ prod.translations[i18n.lang()].shortDesc }}
+                  {{ prod.translations[i18n.lang()].shortDesc || prod.translations[i18n.lang() === 'fr' ? 'en' : 'fr'].shortDesc }}
                 </p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-white/[0.08]">

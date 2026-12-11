@@ -1,26 +1,8 @@
 import {Routes} from '@angular/router';
-import {adminAuthGuard} from './core/guards/admin-auth.guard';
-import {AdminLayout} from './admin/admin-layout';
-import {AdminAnalyticsPage} from './admin/pages/admin-analytics';
-import {AdminDashboardPage} from './admin/pages/admin-dashboard';
-import {AdminHomepagePage} from './admin/pages/admin-homepage';
-import {AdminInquiriesPage} from './admin/pages/admin-inquiries';
-import {AdminInsightsPage} from './admin/pages/admin-insights';
-import {AdminLoginPage} from './admin/pages/admin-login';
-import {AdminMediaPage} from './admin/pages/admin-media';
-import {AdminPortfolioPage} from './admin/pages/admin-portfolio';
-import {AdminProductsPage} from './admin/pages/admin-products';
-import {AdminSecurityPage} from './admin/pages/admin-security';
-import {AdminServicesPage} from './admin/pages/admin-services';
-import {AdminSettingsPage} from './admin/pages/admin-settings';
-import {AdminTeamPage} from './admin/pages/admin-team';
-import {AdminTranslationsPage} from './admin/pages/admin-translations';
 import {AboutPage} from './public/pages/about/about';
 import {ContactPage} from './public/pages/contact/contact';
 import {StartProjectPage} from './public/pages/contact/start-project';
 import {HomePage} from './public/pages/home/home';
-import {ArticleDetailPage} from './public/pages/insights/article-detail';
-import {InsightsPage} from './public/pages/insights/insights';
 import {FaqPage, LegalPage, NotFoundPage, ThankYouPage} from './public/pages/misc/misc-pages';
 import {PortfolioPage} from './public/pages/portfolio/portfolio';
 import {ProjectDetailPage} from './public/pages/portfolio/project-detail';
@@ -39,8 +21,6 @@ const publicChildRoutes: Routes = [
   {path: 'digital-products', component: ProductsPage},
   {path: 'digital-products/:slug', component: ProductDetailPage},
   {path: 'about', component: AboutPage},
-  {path: 'insights', component: InsightsPage},
-  {path: 'insights/:slug', component: ArticleDetailPage},
   {path: 'contact', component: ContactPage},
   {path: 'start-project', component: StartProjectPage},
   {path: 'faq', component: FaqPage},
@@ -53,27 +33,9 @@ const publicChildRoutes: Routes = [
 
 export const routes: Routes = [
   {path: '', redirectTo: 'en', pathMatch: 'full'},
-  {path: 'admin/login', component: AdminLoginPage},
   {
     path: 'admin',
-    component: AdminLayout,
-    canActivate: [adminAuthGuard],
-    children: [
-      {path: '', redirectTo: 'dashboard', pathMatch: 'full'},
-      {path: 'dashboard', component: AdminDashboardPage},
-      {path: 'homepage', component: AdminHomepagePage},
-      {path: 'services', component: AdminServicesPage},
-      {path: 'portfolio', component: AdminPortfolioPage},
-      {path: 'products', component: AdminProductsPage},
-      {path: 'team', component: AdminTeamPage},
-      {path: 'insights', component: AdminInsightsPage},
-      {path: 'inquiries', component: AdminInquiriesPage},
-      {path: 'media', component: AdminMediaPage},
-      {path: 'translations', component: AdminTranslationsPage},
-      {path: 'settings', component: AdminSettingsPage},
-      {path: 'analytics', component: AdminAnalyticsPage},
-      {path: 'security', component: AdminSecurityPage},
-    ],
+    loadChildren: () => import('./admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },
   {
     path: 'en',

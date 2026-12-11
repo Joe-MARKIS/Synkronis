@@ -5,10 +5,10 @@ import {Meta, Title} from '@angular/platform-browser';
 import {firstValueFrom} from 'rxjs';
 import {
   CmsArticle,
+  CmsClientReview,
   CmsProduct,
   CmsProject,
   CmsService,
-  CmsTeamMember,
   GlobalFaqItem,
   HomepageConfig,
   Lang,
@@ -31,7 +31,7 @@ export class CmsStore {
   readonly projects = signal<CmsProject[]>([]);
   readonly products = signal<CmsProduct[]>([]);
   readonly articles = signal<CmsArticle[]>([]);
-  readonly team = signal<CmsTeamMember[]>([]);
+  readonly reviews = signal<CmsClientReview[]>([]);
   readonly settings = signal<SiteSettings | null>(null);
   readonly homepage = signal<HomepageConfig | null>(null);
   readonly faqs = signal<GlobalFaqItem[]>([]);
@@ -57,12 +57,32 @@ export class CmsStore {
       this.projects.set(data.projects || []);
       this.products.set(data.products || []);
       this.articles.set(data.articles || []);
-      this.team.set(data.team || []);
+      this.reviews.set(data.reviews || []);
       this.settings.set(data.settings || null);
       this.homepage.set(data.homepage || null);
       this.faqs.set(data.faqs || []);
       this.loaded = true;
     } catch (err) {
+      if (isPlatformBrowser(this.platformId) && !force) {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        try {
+          const retryData = await firstValueFrom(
+            this.http.get<PublicBootstrapResponse>('/api/public/bootstrap'),
+          );
+          this.services.set(retryData.services || []);
+          this.projects.set(retryData.projects || []);
+          this.products.set(retryData.products || []);
+          this.articles.set(retryData.articles || []);
+          this.reviews.set(retryData.reviews || []);
+          this.settings.set(retryData.settings || null);
+          this.homepage.set(retryData.homepage || null);
+          this.faqs.set(retryData.faqs || []);
+          this.loaded = true;
+          return;
+        } catch {
+          // fall through to error state
+        }
+      }
       console.error('Failed to load CMS bootstrap:', err);
       this.error.set('Unable to load content right now.');
     } finally {
@@ -71,17 +91,117 @@ export class CmsStore {
   }
 
   async search(query: string, lang: Lang): Promise<SearchResponse> {
-    return firstValueFrom(
-      this.http.get<SearchResponse>('/api/public/search', {
-        params: {q: query, lang},
-      }),
-    );
+    const trimmed = query.trim();
+    if (trimmed.length < 2) {
+      return {services: [], projects: [], products: [], articles: []};
+    }
+
+    try {
+      return await firstValueFrom(
+        this.http.get<SearchResponse>('/api/public/search', {
+          params: {q: trimmed, lang},
+        }),
+      );
+    } catch {
+      if (isPlatformBrowser(this.platformId)) {
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        try {
+          return await firstValueFrom(
+            this.http.get<SearchResponse>('/api/public/search', {
+              params: {q: trimmed, lang},
+            }),
+          );
+        } catch {
+          // Fall back to already-loaded store items below
+        }
+      }
+      return this.searchLocal(trimmed.toLowerCase(), lang);
+    }
+  }
+
+  private searchLocal(q: string, lang: Lang): SearchResponse {
+    const alt: Lang = lang === 'fr' ? 'en' : 'fr';
+
+    const matchedServices = this.services()
+      .filter((s) => (lang === 'fr' ? s.publishedFr : s.publishedEn))
+      .filter((s) => {
+        const t = s.translations?.[lang] || s.translations?.[alt];
+        const techs = Array.isArray(s.technologies) ? s.technologies : [];
+        return (
+          String(t?.title || '').toLowerCase().includes(q) ||
+          String(t?.summary || '').toLowerCase().includes(q) ||
+          String(t?.tagline || '').toLowerCase().includes(q) ||
+          String(s.category || '').toLowerCase().includes(q) ||
+          techs.some((tech) => String(tech || '').toLowerCase().includes(q))
+        );
+      })
+      .slice(0, 5)
+      .map((s) => {
+        const t = s.translations?.[lang] || s.translations?.[alt];
+        return {
+          slug: s.slug,
+          title: t?.title || s.slug,
+          subtitle: t?.tagline || t?.summary || '',
+          category: s.category || '',
+        };
+      });
+
+    const matchedProjects = this.projects()
+      .filter((p) => (lang === 'fr' ? p.publishedFr : p.publishedEn))
+      .filter((p) => {
+        const t = p.translations?.[lang] || p.translations?.[alt];
+        return (
+          String(t?.title || '').toLowerCase().includes(q) ||
+          String(t?.shortDesc || '').toLowerCase().includes(q) ||
+          String(p.category || '').toLowerCase().includes(q)
+        );
+      })
+      .slice(0, 5)
+      .map((p) => {
+        const t = p.translations?.[lang] || p.translations?.[alt];
+        return {
+          slug: p.slug,
+          title: t?.title || p.slug,
+          subtitle: t?.shortDesc || '',
+          category: p.category || '',
+        };
+      });
+
+    const matchedProducts = this.products()
+      .filter((pr) => (lang === 'fr' ? pr.publishedFr : pr.publishedEn))
+      .filter((pr) => {
+        const t = pr.translations?.[lang] || pr.translations?.[alt];
+        return (
+          String(t?.title || '').toLowerCase().includes(q) ||
+          String(t?.shortDesc || '').toLowerCase().includes(q) ||
+          String(t?.tagline || '').toLowerCase().includes(q) ||
+          String(pr.category || '').toLowerCase().includes(q)
+        );
+      })
+      .slice(0, 5)
+      .map((pr) => {
+        const t = pr.translations?.[lang] || pr.translations?.[alt];
+        return {
+          slug: pr.slug,
+          title: t?.title || pr.slug,
+          subtitle: t?.tagline || t?.shortDesc || '',
+          category: pr.category || '',
+        };
+      });
+
+    return {
+      services: matchedServices,
+      projects: matchedProjects,
+      products: matchedProducts,
+      articles: [],
+    };
   }
 
   async submitInquiry(payload: {
     kind: 'contact' | 'project';
     name: string;
     email: string;
+    subject?: string;
     phone?: string;
     company?: string;
     serviceType?: string;
@@ -92,6 +212,20 @@ export class CmsStore {
   }): Promise<{ok: boolean; id: number}> {
     return firstValueFrom(
       this.http.post<{ok: boolean; id: number}>('/api/public/inquiries', payload),
+    );
+  }
+
+  async submitReview(payload: {
+    clientName: string;
+    company?: string;
+    role?: string;
+    projectOrService?: string;
+    rating: number;
+    quote: string;
+    language: Lang;
+  }): Promise<{ok: boolean; id: number; review: CmsClientReview}> {
+    return firstValueFrom(
+      this.http.post<{ok: boolean; id: number; review: CmsClientReview}>('/api/public/reviews', payload),
     );
   }
 

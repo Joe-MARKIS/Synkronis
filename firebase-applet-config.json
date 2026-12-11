@@ -1,11 +1,9 @@
 {
-  "projectId": "elemental-utility-knj8s",
-  "appId": "1:911953593022:web:408c04fbbac08655cc14ef",
-  "apiKey": "AIzaSyBnFoQ6ED1SusN-f3RYqS4VExciyTiCmRA",
-  "authDomain": "elemental-utility-knj8s.firebaseapp.com",
-  "storageBucket": "elemental-utility-knj8s.firebasestorage.app",
-  "messagingSenderId": "911953593022",
-  "measurementId": "",
-  "oAuthClientId": "911953593022-ao8tkoo637ph1fo2f0bpc93pdieagh89.apps.googleusercontent.com",
-  "recaptchaSiteKey": ""
+  "projectId": "synkron-d4f03",
+  "appId": "1:916195721725:web:53c04ccd7782fc4e295994",
+  "apiKey": "AIzaSyAbg31mIcQ31jjGWD8ysnyojn1fPEUNYes",
+  "authDomain": "synkron-d4f03.firebaseapp.com",
+  "storageBucket": "synkron-d4f03.firebasestorage.app",
+  "messagingSenderId": "916195721725",
+  "measurementId": "G-PJN78K9VYS"
 }

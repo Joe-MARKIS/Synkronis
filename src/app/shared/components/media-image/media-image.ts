@@ -5,6 +5,9 @@ import {MatIconModule} from '@angular/material/icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-media-image',
   imports: [MatIconModule],
+  host: {
+    class: 'block w-full h-full',
+  },
   template: `
     <div class="relative w-full h-full overflow-hidden bg-[#12131B]">
       @if (!failed() && src()) {

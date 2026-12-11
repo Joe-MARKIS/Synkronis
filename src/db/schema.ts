@@ -242,3 +242,21 @@ export const pageViews = pgTable('page_views', {
   referrer: text('referrer').notNull().default('direct'),
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
+
+export const clientReviews = pgTable('client_reviews', {
+  id: serial('id').primaryKey(),
+  clientName: text('client_name').notNull(),
+  company: text('company').notNull().default(''),
+  roleEn: text('role_en').notNull().default(''),
+  roleFr: text('role_fr').notNull().default(''),
+  projectOrService: text('project_or_service').notNull().default(''),
+  rating: integer('rating').notNull().default(5),
+  quoteEn: text('quote_en').notNull(),
+  quoteFr: text('quote_fr').notNull(),
+  avatarUrl: text('avatar_url').notNull().default(''),
+  published: boolean('published').notNull().default(true),
+  featured: boolean('featured').notNull().default(true),
+  sortOrder: integer('sort_order').notNull().default(0),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});

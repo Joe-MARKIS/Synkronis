@@ -35,10 +35,10 @@ import {I18nService} from '../../../core/services/i18n';
         <div
           role="dialog"
           aria-modal="true"
-          class="relative z-10 liquid-glass w-full max-w-2xl rounded-2xl overflow-hidden"
+          class="relative z-10 liquid-glass w-full max-w-2xl rounded-2xl overflow-hidden animate-hero-rise"
         >
           <div class="flex items-center gap-3 px-5 py-4 border-b border-white/10">
-            <mat-icon class="text-white/50">search</mat-icon>
+            <mat-icon class="text-[#A879FF]">search</mat-icon>
             <input
               #searchInput
               type="text"
@@ -48,10 +48,13 @@ import {I18nService} from '../../../core/services/i18n';
               [placeholder]="i18n.dict().nav.searchPlaceholder"
               class="flex-1 bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none"
             />
+            <span class="hidden sm:inline font-mono-nums text-[11px] text-white/35 mr-1">
+              ⌘K / ESC
+            </span>
             <button
               type="button"
               (click)="closed.emit()"
-              class="w-8 h-8 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 cursor-pointer"
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 cursor-pointer transition-colors"
             >
               <mat-icon class="!text-[18px]">close</mat-icon>
             </button>
@@ -64,8 +67,7 @@ import {I18nService} from '../../../core/services/i18n';
               @if (
                 results()!.services.length === 0 &&
                 results()!.projects.length === 0 &&
-                results()!.products.length === 0 &&
-                results()!.articles.length === 0
+                results()!.products.length === 0
               ) {
                 <p class="text-sm text-white/55 px-2 py-6 text-center">
                   {{ i18n.dict().common.noResults }}
@@ -141,28 +143,6 @@ import {I18nService} from '../../../core/services/i18n';
                 </div>
               }
 
-              @if (results()!.articles.length > 0) {
-                <div>
-                  <h4 class="text-xs font-medium text-white/45 px-2 mb-2">
-                    {{ i18n.dict().nav.insights }}
-                  </h4>
-                  <div class="space-y-1">
-                    @for (item of results()!.articles; track item.slug) {
-                      <button
-                        type="button"
-                        (click)="go('/insights/' + item.slug)"
-                        class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-white/[0.06] transition-colors flex items-center justify-between gap-4 cursor-pointer"
-                      >
-                        <div class="min-w-0">
-                          <div class="text-sm font-medium text-white truncate">{{ item.title }}</div>
-                          <div class="text-xs text-white/50 truncate">{{ item.subtitle }}</div>
-                        </div>
-                        <mat-icon class="!text-[16px] text-white/40 shrink-0">arrow_forward</mat-icon>
-                      </button>
-                    }
-                  </div>
-                </div>
-              }
             }
           </div>
         </div>
@@ -183,6 +163,7 @@ export class SearchModal {
   readonly loading = signal(false);
   readonly results = signal<SearchResponse | null>(null);
   private timer: ReturnType<typeof setTimeout> | null = null;
+  private searchSeq = 0;
 
   constructor() {
     effect(() => {
@@ -199,7 +180,9 @@ export class SearchModal {
   onSearchInput(): void {
     const q = this.queryControl.value.trim();
     if (this.timer) clearTimeout(this.timer);
+    const seq = ++this.searchSeq;
     if (q.length < 2) {
+      this.loading.set(false);
       this.results.set(null);
       return;
     }
@@ -207,9 +190,17 @@ export class SearchModal {
     this.timer = setTimeout(async () => {
       try {
         const res = await this.store.search(q, this.i18n.lang());
-        this.results.set(res);
+        if (seq === this.searchSeq) {
+          this.results.set(res);
+        }
+      } catch {
+        if (seq === this.searchSeq) {
+          this.results.set({services: [], projects: [], products: [], articles: []});
+        }
       } finally {
-        this.loading.set(false);
+        if (seq === this.searchSeq) {
+          this.loading.set(false);
+        }
       }
     }, 180);
   }

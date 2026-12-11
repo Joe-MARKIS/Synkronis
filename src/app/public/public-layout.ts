@@ -24,15 +24,18 @@ import {SearchModal} from '../shared/components/search-modal/search-modal';
     SearchModal,
     CookieBanner,
   ],
+  host: {
+    '(document:keydown)': 'onGlobalKeydown($event)',
+  },
   template: `
     <div class="min-h-screen flex flex-col bg-transparent text-[#F4F5F8]">
       <app-navbar (openSearch)="searchOpen.set(true)" />
       @if (!isHome()) {
-        <div class="border-b border-white/[0.06] bg-[#0B0C13]">
+        <div class="border-b border-white/[0.06] bg-[#0B0C13]/90 backdrop-blur-md">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
             <a
               [routerLink]="i18n.link('/')"
-              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium text-white/85 hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-white/25 transition-colors"
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium text-white/85 hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-[#A879FF]/35 transition-all duration-150"
             >
               <mat-icon class="!text-[16px] !w-4 !h-4">arrow_back</mat-icon>
               <span>{{ i18n.dict().common.backToHome }}</span>
@@ -71,5 +74,12 @@ export class PublicLayout implements OnInit {
 
   ngOnInit(): void {
     void this.store.loadBootstrap();
+  }
+
+  onGlobalKeydown(event: KeyboardEvent): void {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      this.searchOpen.update((v) => !v);
+    }
   }
 }
